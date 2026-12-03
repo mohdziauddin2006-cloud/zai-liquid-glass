@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+_capture*.mjs
+_capture*.js
+_verify*.mjs
+_verify*.js
+.archify/
+architecture.html
+architecture.*.json
