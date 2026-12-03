@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="SuperBox Liquid Glass — WebGL2 Optical Refraction &amp; Frosted Glass UI Skill">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="Zai Liquid Glass — WebGL2 Optical Refraction &amp; Frosted Glass UI Skill">
   <defs>
     <clipPath id="frameClip">
       <rect x="0" y="0" width="1280" height="360" rx="24" />
@@ -81,9 +81,9 @@
     <g transform="translate(808, 42)" filter="url(#softShadow)">
       <!-- Left floating glass rail -->
       <rect x="0" y="0" width="54" height="276" rx="16" fill="url(#glassSurface)" stroke="url(#fresnelRim)" stroke-width="1.25" />
-      <!-- Active gold rail button -->
-      <rect x="10" y="16" width="34" height="34" rx="10" fill="url(#goldAccent)" fill-opacity="0.22" stroke="#f5c518" stroke-opacity="0.65" stroke-width="1" />
-      <circle cx="27" cy="33" r="6" fill="none" stroke="#f5c518" stroke-width="1.8" />
+      <!-- Active gold Z emblem button -->
+      <rect x="10" y="16" width="34" height="34" rx="10" fill="url(#goldAccent)" />
+      <text x="27" y="39" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="18" font-weight="900" fill="#0b0c0f">Z</text>
       <!-- Inactive rail dots -->
       <rect x="17" y="68" width="20" height="20" rx="6" fill="#ffffff" fill-opacity="0.08" />
       <rect x="17" y="102" width="20" height="20" rx="6" fill="#ffffff" fill-opacity="0.08" />
@@ -122,7 +122,7 @@
         <!-- Specular corner highlight -->
         <path d="M22,2 L184,2" stroke="#ffffff" stroke-opacity="0.48" stroke-width="1.2" stroke-linecap="round" />
         <text x="20" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="10" font-weight="800" letter-spacing="1.6" fill="#f5c518">SDF OPTICS</text>
-        <text x="20" y="56" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="800" fill="#f3f5fa">Liquid Glass</text>
+        <text x="20" y="56" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="800" fill="#f3f5fa">Zai Liquid Glass</text>
         <text x="20" y="75" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#98a1b5">bend: 1.4  rim: 38px</text>
         <text x="20" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#98a1b5">rgb:  0.22 zoom: 1.06</text>
         <rect x="20" y="114" width="166" height="32" rx="10" fill="url(#goldAccent)" />
@@ -131,26 +131,27 @@
     </g>
 
     <!-- Left Editorial Copy -->
-    <g transform="translate(64, 62)">
-      <!-- Eyebrow badge -->
-      <rect x="0" y="0" width="286" height="28" rx="14" fill="#f5c518" fill-opacity="0.13" stroke="#f5c518" stroke-opacity="0.38" stroke-width="1" />
-      <circle cx="16" cy="14" r="4" fill="#f5c518" />
-      <text x="28" y="18" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.6" fill="#f5c518">SUPERBOX v2.0.0 · AGENT SKILL</text>
+    <g transform="translate(64, 58)">
+      <!-- Eyebrow badge with Z gold glass emblem -->
+      <rect x="0" y="0" width="286" height="32" rx="16" fill="#f5c518" fill-opacity="0.13" stroke="#f5c518" stroke-opacity="0.42" stroke-width="1" />
+      <rect x="6" y="4" width="24" height="24" rx="8" fill="url(#goldAccent)" />
+      <text x="18" y="21" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="900" fill="#0b0c0f">Z</text>
+      <text x="40" y="20" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.6" fill="#f5c518">ZAI LIQUID GLASS · AGENT SKILL</text>
 
       <!-- Main Title -->
-      <text x="0" y="88" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="52" font-weight="900" letter-spacing="-1.6" fill="#f3f5fa">SuperBox</text>
-      <text x="0" y="142" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="52" font-weight="900" letter-spacing="-1.6" fill="url(#goldAccent)">Liquid Glass</text>
+      <text x="0" y="96" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="50" font-weight="900" letter-spacing="-1.6" fill="#f3f5fa">ZAI</text>
+      <text x="0" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="50" font-weight="900" letter-spacing="-1.6" fill="url(#goldAccent)">LIQUID GLASS</text>
 
       <!-- Subtitle -->
-      <text x="0" y="178" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="500" fill="#cbd5e1">
+      <text x="0" y="186" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="500" fill="#cbd5e1">
         Obsidian Dark + Warm Gold + DPI-safe WebGL2 SDF lens refraction
       </text>
-      <text x="0" y="202" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="500" fill="#98a1b5">
+      <text x="0" y="210" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="500" fill="#98a1b5">
         and luminous frosted overlays for Desktop, Mobile &amp; TV shells.
       </text>
 
       <!-- Spec chips -->
-      <g transform="translate(0, 224)">
+      <g transform="translate(0, 232)">
         <rect x="0" y="0" width="132" height="28" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18" />
         <text x="66" y="18" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#f3f5fa">WebGL2 SDF Shader</text>
 

@@ -1,19 +1,19 @@
 ---
-name: superbox-liquid-glass
-description: Apply the SuperBox v2.0.0 Rich Classic Liquid Glass art style (Obsidian Dark + Warm Gold + Vivid Rich Color WebGL2 refraction + luminous translucent frosted drawers + strict 8px geometry + adaptive Desktop/Mobile/TV performance tiers) to any web, Electron, desktop, mobile, or TV app UI.
+name: zai-liquid-glass
+description: Apply the Zai Liquid Glass art style (Obsidian Dark + Warm Gold + Vivid Rich Color WebGL2 optical refraction + luminous translucent frosted drawers + strict 8px geometry + adaptive Desktop/Mobile/TV performance tiers) to any web, Electron, desktop, mobile, or TV app UI.
 ---
 
-# SuperBox Liquid Glass (v2.0.0)
+# Zai Liquid Glass
 
 A complete, opinionated art direction for dark cinematic app shells. It is one
 unified "Live Glass" language: a vivid moving color field behind the app, real
 optical refraction inside a handful of stationary chrome surfaces, and luminous
 frosted glass for anything that floats above HTML.
 
-Every value in this file was extracted from the shipped SuperBox `v2.0.0`
-sources (`desktop/styles.css`, `desktop/liquid-glass.js`, `desktop/index.html`,
-`android/assets/style.css`, `android/assets/tv-mode.css`). Do not substitute
-"close enough" colors, blurs, or shader math. The numbers are the design.
+Every value in this specification (`references/tokens.css` and
+`references/liquid-glass-engine.js`) is calibrated as a cohesive system. Do not
+substitute "close enough" colors, blurs, or shader math. The numbers are the
+design.
 
 ## When to use this skill
 
@@ -48,51 +48,51 @@ Use it when the user asks for any of:
 
 ## 1. Color palette and visual identity
 
-### 1.1 Core tokens (desktop/styles.css)
+### 1.1 Core tokens (`references/tokens.css`)
 
 | Token | Value | Role |
 |---|---|---|
-| `--bg` | `#0a0b0f` | Obsidian base |
-| `--bg-2` | `#0f1119` | Raised obsidian |
-| `--surface` | `rgba(18, 20, 28, 0.78)` | Panel fill |
-| `--surface-solid` | `#12141c` | Opaque fallback |
-| `--surface-hover` | `#1a1e2b` | Hover fill |
-| `--glass` | `rgba(16, 19, 28, 0.72)` | Generic glass |
-| `--glass-strong` | `rgba(14, 16, 24, 0.9)` | Player/sticky bars |
-| `--line` | `rgba(255, 255, 255, 0.09)` | Hairline divider |
-| `--line-2` | `rgba(255, 255, 255, 0.17)` | Strong hairline / control border |
-| `--text` | `#f3f5fa` | Primary text |
-| `--muted` | `#98a1b5` | Secondary text (Cool Steel) |
-| `--dim` | `#8994ad` | Tertiary text |
-| `--accent` | `#f5c518` | Warm Gold primary |
-| `--accent-2` | `#ff9f1c` | Warm Gold gradient end |
-| `--accent-glow` | `rgba(245, 197, 24, 0.24)` | Gold bloom |
-| `--shield` | `#2ee88a` | Success / VPN on |
-| `--shield-glow` | `rgba(46, 232, 138, 0.22)` | Success bloom |
-| `--danger` | `#ff5c72` | Destructive |
-| `--danger-glow` | `rgba(255, 92, 114, 0.22)` | Destructive bloom |
-| `--adult` | `#ff4d7d` | Restricted-content accent |
+| `--zai-bg` | `#0a0b0f` | Obsidian base |
+| `--zai-bg-2` | `#0f1119` | Raised obsidian |
+| `--zai-surface` | `rgba(18, 20, 28, 0.78)` | Panel fill |
+| `--zai-surface-solid` | `#12141c` | Opaque fallback |
+| `--zai-surface-hover` | `#1a1e2b` | Hover fill |
+| `--zai-glass` | `rgba(16, 19, 28, 0.72)` | Generic glass |
+| `--zai-glass-strong` | `rgba(14, 16, 24, 0.9)` | Player/sticky bars |
+| `--zai-line` | `rgba(255, 255, 255, 0.09)` | Hairline divider |
+| `--zai-line-2` | `rgba(255, 255, 255, 0.17)` | Strong hairline / control border |
+| `--zai-text` | `#f3f5fa` | Primary text |
+| `--zai-muted` | `#98a1b5` | Secondary text (Cool Steel) |
+| `--zai-dim` | `#8994ad` | Tertiary text |
+| `--zai-accent` | `#f5c518` | Warm Gold primary |
+| `--zai-accent-2` | `#ff9f1c` | Warm Gold gradient end |
+| `--zai-accent-glow` | `rgba(245, 197, 24, 0.24)` | Gold bloom |
+| `--zai-shield` | `#2ee88a` | Success / Shield on |
+| `--zai-shield-glow` | `rgba(46, 232, 138, 0.22)` | Success bloom |
+| `--zai-danger` | `#ff5c72` | Destructive |
+| `--zai-danger-glow` | `rgba(255, 92, 114, 0.22)` | Destructive bloom |
+| `--zai-restricted` | `#ff4d7d` | Restricted-content accent |
 
-Radii: `--r-sm: 12px`, `--r-md: 16px`, `--r-lg: 22px`, `--r-xl: 26px`.
-Motion: `--ease-spring` and `--ease-smooth` are both
-`cubic-bezier(0.22, 1, 0.36, 1)`. `--nav-h: 72px` is the legacy dock height.
+Radii: `--zai-r-sm: 12px`, `--zai-r-md: 16px`, `--zai-r-lg: 22px`, `--zai-r-xl: 26px`.
+Motion: `--zai-ease-spring` and `--zai-ease-smooth` are both
+`cubic-bezier(0.22, 1, 0.36, 1)`. `--zai-nav-h: 72px` is the dock height.
 
-### 1.2 Mobile tokens (android/assets/style.css)
+### 1.2 Mobile & adaptive tokens
 
 | Token | Value |
 |---|---|
-| `--bg` | `#060812` |
-| `--bg-2` | `#0b1024` |
-| `--glass` | `rgba(16, 20, 38, 0.52)` |
-| `--glass-heavy` | `rgba(14, 18, 34, 0.72)` |
-| `--glass-rim` | `rgba(255, 255, 255, 0.22)` |
-| `--glass-fill` | `linear-gradient(155deg, rgba(255,255,255,0.11) 0%, rgba(22,26,52,0.44) 55%, rgba(12,16,34,0.58) 100%)` |
-| `--glass-spec` | `inset 0 1px 0 rgba(255,255,255,0.30), inset 0 -1px 0 rgba(245,197,24,0.10)` |
-| `--line` / `--line-2` | `rgba(255,255,255,0.12)` / `rgba(255,255,255,0.20)` |
-| `--muted` / `--muted-2` | `#9aa4ba` / `#8994ad` |
-| `--radius` | `20px` |
-| `--card-w` | `114px` |
-| `--nav-h` | `66px` |
+| `--zai-m-bg` | `#060812` |
+| `--zai-m-bg-2` | `#0b1024` |
+| `--zai-m-glass` | `rgba(16, 20, 38, 0.52)` |
+| `--zai-m-glass-heavy` | `rgba(14, 18, 34, 0.72)` |
+| `--zai-glass-rim` | `rgba(255, 255, 255, 0.22)` |
+| `--zai-glass-fill` | `linear-gradient(155deg, rgba(255,255,255,0.11) 0%, rgba(22,26,52,0.44) 55%, rgba(12,16,34,0.58) 100%)` |
+| `--zai-glass-spec` | `inset 0 1px 0 rgba(255,255,255,0.30), inset 0 -1px 0 rgba(245,197,24,0.10)` |
+| `--zai-m-line` / `--zai-m-line-2` | `rgba(255,255,255,0.12)` / `rgba(255,255,255,0.20)` |
+| `--zai-m-muted` / `--zai-m-muted-2` | `#9aa4ba` / `#8994ad` |
+| `--zai-m-radius` | `20px` |
+| `--zai-card-w` | `114px` |
+| `--zai-m-nav-h` | `66px` |
 
 ### 1.3 Measured contrast (WCAG 2.1, computed from the tokens above)
 
@@ -109,9 +109,9 @@ Motion: `--ease-spring` and `--ease-smooth` are both
 | `#cbd5e1` rail labels | `#0a0b0f` | **13.25:1** | AAA |
 | `#0b0c0f` on gold button | `#f5c518` | **12.00:1** | AAA |
 
-Never place `--muted` text directly on a bright refraction hotspot. The shader
-caps luminance for this reason (see 2.3), and body copy over glass carries
-`text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45)`.
+Never place `--zai-muted` text directly on a bright refraction hotspot. The
+shader caps luminance for this reason (see 2.1), and body copy over glass
+carries `text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45)`.
 
 ### 1.4 Typography hierarchy
 
@@ -125,8 +125,8 @@ Family: `"Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe
 | Detail title | `clamp(28px, 3.6vw, 46px) / 900 / -0.035em / 1.05` |
 | Panel heading | `22px / 850 / -0.02em` |
 | Card title | `13px / 700 / 1.35`, 18px tall, one clamped line |
-| Card meta | `11.5px / 700 / 1.35`, 16px tall, `--muted` |
-| Kicker / eyebrow | `10px / 800 / 0.18em`, uppercase, `--accent` |
+| Card meta | `11.5px / 700 / 1.35`, 16px tall, `--zai-muted` |
+| Kicker / eyebrow | `10px / 800 / 0.18em`, uppercase, `--zai-accent` |
 | Rail label | `10px / 700` |
 | Rail brand label | `9.5px / 850 / 0.03em` |
 | Search input | `13.5px / 500` |
@@ -150,12 +150,12 @@ palette and weights:
 | Electric violet | `vec3(0.54, 0.18, 0.86)` | `× 0.48` |
 | Emerald-teal | `vec3(0.05, 0.62, 0.54)` | `× 0.46` |
 | Sapphire | `vec3(0.09, 0.42, 0.90)` | `× 0.36` |
-| Warm gold | `vec3(0.92, 0.66, 0.14)` | `× (goldGlow*0.32 + cursorGlow*0.28)` |
+| Warm gold | `vec3(0.92, 0.66, 0.14)` | `× (goldGlow*0.32 + curGlow*0.28)` |
 
 Three octave-offset `waveField()` samples (`f1`, `f2`, `f3`) drive the masks;
 `smoothstep` ranges are `0.24→0.86`, `0.32→0.92`, `0.34→0.90`. The gold lobe
 orbits on `sin(t*0.23)` / `cos(t*0.19)`. A cursor-coupled glow is
-`exp(-3.4 * dist) * 0.24`.
+`exp(-3.4 * mDist) * 0.24`.
 
 **Legibility taming (required, not optional):**
 
@@ -169,12 +169,11 @@ return clamp(col, vec3(0.015), vec3(0.62));
 The `0.62` ceiling is what keeps white text at ≥ 4.5:1 over the brightest
 ribbon. Do not raise it.
 
-### 2.2 Lens refraction (rounded-box SDF: `sdBox` / `sdRoundRect4`)
+### 2.2 Lens refraction (rounded-box SDF: `sdRoundRect4`)
 
-The shipped engine names it `sdRoundRect4`; in generic SDF notation this is the
-rounded-box `sdBox` with four independent corner radii. Same math either way.
+`sdRoundRect4` implements a rounded-box SDF with four independent corner radii.
 
-Defaults, exactly as shipped:
+Defaults:
 
 ```js
 { bend: 1.4, rim: 38, rainbow: 0.22, zoom: 1.06, shine: 0.9 }
@@ -182,7 +181,7 @@ Defaults, exactly as shipped:
 
 Pipeline per glass rect, in order:
 
-1. `sdRoundRect4(local, halfSize, radii)` with per-corner radii clamped to
+1. `sdRoundRect4(local, halfSize, rad)` with per-corner radii clamped to
    `min(w,h) * 0.5`. Skip the fragment when `d > 2.0`.
 2. `mask = 1.0 - smoothstep(-1.5, 1.2, d)` — 3px anti-aliased edge.
 3. `edge = clamp((-d) / max(uRim, 4.0), 0.0, 1.0)` and
@@ -196,18 +195,18 @@ Pipeline per glass rect, in order:
    `× 0.2`.
 9. **Tint**: `mix(glassBg, tint.rgb, tint.a)`.
 
-Shipped tints (RGBA):
+Glass surface tints (RGBA):
 
 | Surface | Tint |
 |---|---|
 | Left rail / search pill (default) | `[0.055, 0.070, 0.125, 0.44]` |
-| Detail pane / detail stage | `[0.045, 0.058, 0.112, 0.36]` |
-| Glass lab card | `[0.06, 0.08, 0.15, 0.24]` |
+| Detail pane (`.zai-detail-glass-pane`) / stage | `[0.045, 0.058, 0.112, 0.36]` |
+| Glass lab card (`.zai-glass-lab-card`) | `[0.06, 0.08, 0.15, 0.24]` |
 
 10. **Fresnel + shine**, exact expressions:
 
 ```glsl
-float fresnel    = pow(1.0 - edge, 3.2);
+float fresnel     = pow(1.0 - edge, 3.2);
 float directional = clamp(0.55 - 0.45 * (n.x + n.y), 0.15, 1.0);
 float ptr         = exp(-length(px - mousePx) / 260.0) * (0.28 + 0.72 * fresnel);
 float crispBorder = smoothstep(2.2, 0.0, abs(d + 0.7));
@@ -240,8 +239,8 @@ Also cap the buffer with `maxDpr: 1.25` and re-check on
 
 **B. Zero ghost boxes.**
 
-- Allowlist only 3–5 **stationary top-level** chrome containers. Shipped desktop
-  allowlist: `#sideRail`, `#globalSearchForm`, `.detail-glass-pane`.
+- Allowlist only 3–5 **stationary top-level** chrome containers. Default
+  desktop allowlist: `#zaiSideRail, #zaiSearchForm, .zai-detail-glass-pane`.
 - **NEVER** nest `data-glass` inside `data-glass`. Strip the attribute from
   anything matching inside a glass ancestor, and from anything outside the
   allowlist (`rebuildNodeCache()` does this).
@@ -259,9 +258,9 @@ Also cap the buffer with `maxDpr: 1.25` and re-check on
 
 **C. Auto-pause.** Suspend the RAF loop when any of these is true:
 `document.hidden`, window blurred, a media player overlay is open, or a
-fullscreen `<video>` is playing. Shipped check:
-`#playerView` / `#playerOverlay` lacking `.hidden` and not `display:none`.
-Resume on focus/visibility with a single forced draw.
+fullscreen `<video>` is playing. Default check:
+`#zaiPlayerView` / `#zaiPlayerOverlay` lacking `.zai-hidden` / `.hidden` and not
+`display:none`. Resume on focus/visibility with a single forced draw.
 
 **D. Graceful degradation.** If `getContext('webgl2')` or shader compilation
 fails, hide the canvas and set `html[data-glass-engine="css"]`; the CSS fallback
@@ -278,11 +277,11 @@ backdrop; it gives you the shader's own color field, and you lose
 `backdrop-filter` — so the page content behind the panel bleeds straight through
 the text.
 
-**Required recipe** (`#vpnPanel` / `.vpn-panel-card` / `.modal .box` / sheets).
+**Required recipe** (`.zai-frosted-drawer` / `.zai-drawer-card` / `.zai-modal .zai-modal-box` / sheets).
 Use these exact values:
 
 ```css
-.frosted-overlay {
+.zai-frosted-drawer {
   border-radius: 24px;
   background: linear-gradient(
     155deg,
@@ -305,7 +304,7 @@ Use these exact values:
 Scrim behind it: `rgba(6, 8, 18, 0.26)` + `backdrop-filter: blur(8px)`. That is
 a soft dim, not a blackout.
 
-Drawer shell geometry (`#vpnPanel`): `top/right/bottom: 14px`, `width: 392px`,
+Drawer shell geometry (`.zai-drawer-panel`): `top/right/bottom: 14px`, `width: 392px`,
 `max-width: calc(100vw - 28px)`, `border-radius: 24px`, `z-index: 9510`,
 closed `translateX(calc(100% + 32px))`, `transition: transform 260ms
 cubic-bezier(0.22,1,0.36,1), opacity 220ms ease-out`.
@@ -315,7 +314,7 @@ It reads as a dead black box, kills the live backdrop, and destroys the product'
 identity. The only allowed heavy values are the player chrome gradients
 (`rgba(16,20,34,0.84) → rgba(10,13,24,0.90)`), which sit over video, not over UI.
 
-Mobile sheets use the same recipe with `blur(44px) saturate(210%)
+Mobile sheets (`.zai-sheet-panel`) use the same recipe with `blur(44px) saturate(210%)
 brightness(1.06)` and a **top-only** rim:
 `border-radius: 26px 26px 0 0; border-top: 1px solid rgba(255,255,255,0.24);
 box-shadow: 0 -24px 70px rgba(0,0,0,0.54), inset 0 1px 0 rgba(255,255,255,0.34);`
@@ -324,7 +323,7 @@ box-shadow: 0 -24px 70px rgba(0,0,0,0.54), inset 0 1px 0 rgba(255,255,255,0.34);
 
 ## 4. Strict geometry and component rules
 
-### 4.1 Shell
+### 4.1 Shell (`.zai-shell-rail`)
 
 ```
 grid-template-columns: 92px minmax(0, 1fr);
@@ -332,52 +331,51 @@ padding: 12px;  gap: 12px;      /* outer gutter */
 height: 100vh;  overflow: hidden; background: transparent;
 ```
 
-- **Left rail:** `88–92px` wide (shipped `92px` desktop, `80px` tablet,
+- **Left rail (`.zai-side-rail`):** `88–92px` wide (`92px` desktop, `80px` tablet,
   `84px` TV), `border-radius: 20px`, `padding: 0 8px 14px`, vertical
-  `space-between`. Buttons: `border-radius: 13px`, `padding: 8px 4px`,
+  `space-between`. Buttons (`.zai-rail-btn`): `border-radius: 13px`, `padding: 8px 4px`,
   `font-size: 10px`, icon `20px`, `stroke-width: 1.9`. Active state:
-  `color: var(--accent)`, `background: rgba(245,197,24,0.16)`,
+  `color: var(--zai-accent)`, `background: rgba(245,197,24,0.16)`,
   `border-color: rgba(245,197,24,0.40)`, `box-shadow: 0 6px 18px rgba(245,197,24,0.16)`.
-- **Top bar:** exactly `height: 64px`, three symmetric columns
+- **Top bar (`.zai-glass-topbar`):** exactly `height: 64px`, three symmetric columns
   `minmax(0,1fr) minmax(320px,520px) minmax(0,1fr)`, `gap: 16px`,
-  `padding: 0 28px`. Left = history buttons, center = search pill, right = meta.
-- **Search pill:** `height: 44px`, `border-radius: 999px`,
+  `padding: 0 28px`. Left = controls/history, center = search pill, right = actions.
+- **Search pill (`.zai-search-pill`):** `height: 44px`, `border-radius: 999px`,
   `padding: 0 12px 0 15px`, `gap: 10px`. Focus:
   `border-color: rgba(245,197,24,0.56)` + `0 0 0 3px rgba(245,197,24,0.15)`.
-- **Content:** `padding: 8px 28px 68px`.
+- **Content (`#zaiContent`):** `padding: 8px 28px 68px`.
 
-### 4.2 Media cards
+### 4.2 Media cards (`.zai-card`)
 
-- Borderless `2:3`: `.card` has no background, no border, no shadow. The `.art`
+- Borderless `2:3`: `.zai-card` has no background, no border, no shadow. `.zai-card-art`
   carries `aspect-ratio: 2/3`, `border-radius: 12px`,
   `border: 1.5px solid rgba(255,255,255,0.09)`,
   `box-shadow: 0 10px 24px rgba(0,0,0,0.38)`.
 - **Zero resting corner badge clutter.** No rating chips, no quality badges, no
-  play overlay at rest. `.badge { display: none; }`,
-  `.play-badge { opacity: 0; }`.
+  play overlay at rest. `.zai-badge { display: none; }`.
 - Hover: card `translate3d(0,-4px,0)` in `200ms`; art border becomes
-  `var(--accent)` with `0 18px 36px rgba(0,0,0,0.56), 0 0 18px rgba(245,197,24,0.22)`.
+  `var(--zai-accent)` with `0 18px 36px rgba(0,0,0,0.56), 0 0 18px rgba(245,197,24,0.22)`.
 - Text below art: one clamped line at `13px/700`, then one meta line at
-  `11.5px`, both `nowrap` + ellipsis, `min-height: 44px` on the meta block.
-- Row is a flex scroller with `scroll-snap-type: x proximity`; hide the native
-  OS scrollbar (`scrollbar-width: none`, `::-webkit-scrollbar { display:none }`).
+  `11.5px`, both `nowrap` + ellipsis, `min-height: 44px` on `.zai-card-meta`.
+- Row (`.zai-row-scroll`) is a flex scroller with `scroll-snap-type: x proximity`;
+  hide the native OS scrollbar (`scrollbar-width: none`, `::-webkit-scrollbar { display:none }`).
 - Right-edge `mask-image` fade:
   `linear-gradient(90deg, #000 0%, #000 calc(100% - 42px), transparent 100%)`;
   left twin appears at `28px` once scrolled. Use CSS masks, not overlay
   gradients — masks do not tint the artwork.
-- Chevrons: 40px circles, `rgba(16,19,28,0.80)` + `blur(22px) saturate(175%)`,
+- Chevrons (`.zai-row-nav`): 40px circles, `rgba(16,19,28,0.80)` + `blur(22px) saturate(175%)`,
   1px `rgba(255,255,255,0.2)` border. Resting opacity `0.42`, `1` on row
   hover/focus, `is-edge` → hidden. Gold hover fills.
 - **No `backdrop-filter` on cards or any descendant**, ever:
-  `.card, .card * { backdrop-filter: none !important; }`.
+  `.zai-card, .zai-card * { backdrop-filter: none !important; }`.
 
-### 4.3 Split-pane detail
+### 4.3 Split-pane detail (`.zai-detail-split`)
 
-- Wrapper: `border-radius: 24px`, `overflow: hidden`,
+- Wrapper (`.zai-detail-split-wrap`): `border-radius: 24px`, `overflow: hidden`,
   `padding: 28px 30px`, `min-height: calc(100vh - 104px)`,
-  `border: 1px solid var(--line)`.
+  `border: 1px solid var(--zai-line)`.
 - Full-bleed backdrop at `center 22%`, `transform: scale(1.03)`; when the shader
-  owns the image (`[data-live-bg="image"]`), the DOM backdrop goes `opacity: 0`.
+  owns the image (`[data-live-bg="image"]`), `.zai-detail-backdrop` goes `opacity: 0`.
 - Vignette, both layers at once:
   `linear-gradient(90deg, rgba(8,10,16,0.92) 0%, rgba(8,10,16,0.70) 48%, rgba(8,10,16,0.14) 100%)`
   plus
@@ -386,17 +384,17 @@ height: 100vh;  overflow: hidden; background: transparent;
 - Left: logo (`max-width: 380px`, `max-height: 98px`) or title
   (`clamp(28px,3.6vw,46px)/900`), meta line `13px/650 #cbd5e1`, synopsis
   `13.8px/1.64 #e9eef8 max-width 620px`, tag pills.
-- Right: floating glass pane `border-radius: 24px`, `padding: 18px`,
+- Right: floating glass pane (`.zai-detail-glass-pane`) `border-radius: 24px`, `padding: 18px`,
   `max-height: calc(100vh - 156px)`, internal scroller only.
 - Collapse to a single column at `max-width: 960px`.
 
-### 4.4 Sticky two-column settings
+### 4.4 Sticky two-column settings (`.zai-settings-page`)
 
 ```css
-.settings-page { display: grid; grid-template-columns: 230px minmax(0,1fr);
-                gap: 24px; align-items: start; }
-.settings-nav  { height: fit-content; align-self: start;
-                 position: sticky; top: 16px; }
+.zai-settings-page { display: grid; grid-template-columns: 230px minmax(0,1fr);
+                     gap: 24px; align-items: start; }
+.zai-settings-nav  { height: fit-content; align-self: start;
+                     position: sticky; top: 16px; }
 ```
 
 `height: fit-content` is mandatory — a stretched grid item cannot stick.
@@ -437,13 +435,13 @@ Detect once at boot and set `html[data-perf="desktop|mobile|tv|low-ram"]` plus
 
 ### Mobile / phone / tablet
 
-- **Lightweight GPU-composited CSS radial mesh** (`#appBg` gradient stack in
+- **Lightweight GPU-composited CSS radial mesh** (`#zaiAppBg` gradient stack in
   `references/tokens.css`). No continuous WebGL2 loop.
-- If you do port the shader: `maxDpr 1.25`, DPR clamped to `[0.5, 1.25]`,
+- If you enable a mobile shader mode: `maxDpr 1.25`, DPR clamped to `[0.5, 1.25]`,
   `shaderAnim` user toggle, Canvas2D fallback, pause on hidden/blur/player.
-  The shipped Android app uses exactly this.
-- `backdrop-filter` **only** on stationary chrome: top bar, bottom dock, drawer,
-  sheet. Scrollable grids get `none !important`.
+- `backdrop-filter` **only** on stationary chrome: `.zai-mobile-topbar`,
+  `.zai-mobile-dock`, `.zai-drawer-card`, `.zai-sheet-panel`. Scrollable grids
+  get `none !important`.
 - `content-visibility: auto` + `contain-intrinsic-size: 130px 210px` on sections,
   rows, cards.
 - Images `loading="lazy"`, `decoding="async"`, explicit `width`/`height`;
@@ -453,7 +451,7 @@ Detect once at boot and set `html[data-perf="desktop|mobile|tv|low-ram"]` plus
 
 ### TV / 10-foot
 
-- `html.tv-mode`: `--card-w: 178px`, `--nav-h: 76px`, `--radius: 22px`,
+- `html.zai-tv-mode`: `--zai-card-w: 178px`, `--zai-nav-h: 76px`, `--zai-m-radius: 22px`,
   root `font-size: 17px`, page title `46px`, detail title `52px`.
 - `3.2vw` overscan-safe side padding; content max-width `1720px`.
 - Focus ring `3px solid #f5c518`, `outline-offset: 3px`; focused cards
@@ -461,7 +459,7 @@ Detect once at boot and set `html[data-perf="desktop|mobile|tv|low-ram"]` plus
 - **Zero `backdrop-filter` on every D-pad target** (cards, rows, chips,
   episodes, streams). Stationary chrome may keep `blur(22px) saturate(175%)`.
 - Focus motion is `transform`-only, `160ms cubic-bezier(0.22,1,0.36,1)`.
-- Hide touch-only affordances (`#pRotate`, theme toggle, mobile tab dock).
+- Hide touch-only affordances (rotation lock, touch-only toggles, mobile tab dock).
 
 ### Low-RAM floor (≤ 2 GB, `navigator.deviceMemory <= 2`)
 
@@ -479,14 +477,18 @@ Force `html[data-perf="low-ram"]`:
 
 ## 6. Implementation order
 
-1. Paste `references/tokens.css` after your reset. Set `--accent`, `--bg`, and
-   the radii; do not restyle individual glass surfaces by hand.
-2. Build the shell: `#appBg` mesh → rail → body → 64px top bar → content gutter.
+1. Paste `references/tokens.css` after your reset. Set `--zai-accent`, `--zai-bg`,
+   and the radii; do not restyle individual glass surfaces by hand.
+2. Build the shell: `#zaiAppBg` mesh → `.zai-side-rail` → `.zai-shell-body` →
+   `64px` `.zai-glass-topbar` → `#zaiContent` gutter.
 3. Add `data-glass` to **only** the rail, the search pill, and the detail pane.
 4. If Desktop, load `references/liquid-glass-engine.js` and
-   `SuperBoxGlass.init({ selector: '#sideRail, #globalSearchForm, .detail-glass-pane', maxRects: 6, maxDpr: 1.25 })`.
-5. Build cards, rows, masks, chevrons. Verify zero blur on `.card *`.
-6. Build drawers/modals with the frosted recipe — no `data-glass`.
+   `window.ZaiLiquidGlass.init({ selector: '#zaiSideRail, #zaiSearchForm, .zai-detail-glass-pane', maxRects: 6, maxDpr: 1.25 })`
+   (or `window.LiquidGlass.init(...)`).
+5. Build `.zai-card` items, `.zai-row-scroll` shelves, masks, chevrons. Verify
+   zero blur on `.zai-card *`.
+6. Build drawers/modals with `.zai-frosted-drawer` / `.zai-frosted-modal` — no
+   `data-glass`.
 7. Add the mobile/TV overrides and the perf-tier switch.
 8. Run the gates below before declaring done.
 
@@ -498,12 +500,12 @@ Force `html[data-perf="low-ram"]`:
 |---|---|---|
 | 1 | **100% DPR alignment** | At `devicePixelRatio 1`, every glass rim sits exactly on its element border. No 1px offset. |
 | 2 | **125% / 150% DPR alignment** | Windows display scaling 125% and 150%: glass boxes stay on their elements, same size, no downward drift. If they shift, you divided by DPR instead of `uCanvasSize`. |
-| 3 | **Zero ghost rects** | Scroll every row, switch all tabs, open/close drawer and player, resize. `SuperBoxGlass.debugRects().length` must equal the visible allowlisted count. No floating translucent rectangles. |
+| 3 | **Zero ghost rects** | Scroll every row, switch all tabs, open/close drawer and player, resize. `ZaiLiquidGlass.debugRects().length` must equal the visible allowlisted count. No floating translucent rectangles. |
 | 4 | **Zero nested glass** | `document.querySelectorAll('[data-glass] [data-glass]').length === 0`. |
 | 5 | **Zero opaque drawers** | Every overlay computes to the `0.12/0.34/0.44` gradient. Grep for `rgba(…, 0.85)` / `0.90` on drawer/modal classes: must be none. |
-| 6 | **Contrast** | `#f3f5fa` ≥ 4.5:1 over the brightest refraction point; muted text ≥ 4.5:1. Sample a screenshot over the gold lobe, not just over `--bg`. |
-| 7 | **Blur only on chrome** | `getComputedStyle(card).backdropFilter === 'none'` for every `.card`, `.tor-row`, `.dl-item-card`, `.chip`. |
-| 8 | **Pause on hidden** | Switch tabs / open the player → `getConfig().paused === true` and RAF stopped. |
+| 6 | **Contrast** | `#f3f5fa` ≥ 4.5:1 over the brightest refraction point; muted text ≥ 4.5:1. Sample a screenshot over the gold lobe, not just over `--zai-bg`. |
+| 7 | **Blur only on chrome** | `getComputedStyle(card).backdropFilter === 'none'` for every `.zai-card`, `.zai-list-item`, `.zai-stream-row`, `.zai-chip`. |
+| 8 | **Pause on hidden** | Switch tabs / open the player → `ZaiLiquidGlass.getConfig().paused === true` and RAF stopped. |
 | 9 | **WebGL2 failure path** | Block `webgl2` (devtools) → canvas hidden, `data-glass-engine="css"`, fallback fill visible, no console errors. |
 | 10 | **Reduced motion** | Emulate `prefers-reduced-motion: reduce` → no transitions > 1ms, shader time slowed, no spinners. |
 | 11 | **TV legibility** | 3m from a 1080p panel: focused card ring and title readable; D-pad sweep shows no frame drops (no blur on targets). |
@@ -522,16 +524,18 @@ Force `html[data-perf="low-ram"]`:
 - `ease-in`, `transition: all`, 400ms+ hover states.
 - Icons at mixed stroke widths; keep `1.9` on rail, `2` on search.
 - Caching glass rects, or leaving stale `uRects` slots — the classic ghost-box bug.
-- Putting `data-glass` on `#vpnPanel`, `.modal`, `.sheet-panel`, or any overlay.
+- Putting `data-glass` on `.zai-drawer-panel`, `.zai-modal`, `.zai-sheet-panel`, or any overlay.
 
 ## 9. Reference files
 
-- `references/tokens.css` — full copy-paste stylesheet: tokens, rail, 3-column
-  top bar, glass contract, frosted overlays, 2:3 cards, masks, chevrons, split
-  detail, sticky settings, mobile/TV/low-RAM overrides, reduced motion.
+- `references/tokens.css` — full copy-paste stylesheet: `--zai-*` tokens,
+  `.zai-side-rail`, 3-column `.zai-glass-topbar`, glass contract, frosted
+  overlays, `2:3` `.zai-card`, masks, chevrons, split detail, sticky settings,
+  mobile/TV/low-RAM overrides, reduced motion.
 - `references/liquid-glass-engine.js` — standalone DPI-fixed WebGL2 engine with
   the exact vivid shader, SDF refraction, RGB fringe, Fresnel/pointer shine,
   allowlist enforcement, stale-slot zeroing, and visibility/fullscreen pausing.
-  API: `SuperBoxGlass.init | set | refresh | debugRects | setPaused | getConfig | destroy`.
+  API: `window.ZaiLiquidGlass` (alias `window.LiquidGlass`):
+  `init | set | refresh | debugRects | setPaused | getConfig | destroy`.
 
-Invoke with: **"Use the `superbox-liquid-glass` skill to restyle this app's shell."**
+Invoke with: **"Build this UI using the `zai-liquid-glass` skill."**

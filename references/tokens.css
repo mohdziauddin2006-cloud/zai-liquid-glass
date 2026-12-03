@@ -1,8 +1,8 @@
 /* ============================================================================
-   superbox-liquid-glass / tokens.css
-   Copy-paste CSS extracted from SuperBox v2.0.0:
-     desktop/styles.css, android/assets/style.css, android/assets/tv-mode.css
-   Every color, radius, blur and duration below is the live shipped value.
+   zai-liquid-glass / tokens.css
+   Zai Liquid Glass design tokens, stationary WebGL2 chrome contract, luminous
+   frosted drawer recipe, borderless 2:3 media cards, and Desktop/Mobile/TV
+   performance tiers.
    Drop this file in after your reset. Pair it with liquid-glass-engine.js
    for the Desktop tier, or use it alone for the Mobile/TV tiers.
    ========================================================================== */
@@ -10,69 +10,69 @@
 /* ---------------------------------------------------------------- 1. tokens */
 :root {
   /* Obsidian Dark base */
-  --bg: #0a0b0f;
-  --bg-2: #0f1119;
-  --surface: rgba(18, 20, 28, 0.78);
-  --surface-solid: #12141c;
-  --surface-hover: #1a1e2b;
+  --zai-bg: #0a0b0f;
+  --zai-bg-2: #0f1119;
+  --zai-surface: rgba(18, 20, 28, 0.78);
+  --zai-surface-solid: #12141c;
+  --zai-surface-hover: #1a1e2b;
 
   /* Glass fills */
-  --glass: rgba(16, 19, 28, 0.72);
-  --glass-strong: rgba(14, 16, 24, 0.9);
+  --zai-glass: rgba(16, 19, 28, 0.72);
+  --zai-glass-strong: rgba(14, 16, 24, 0.9);
 
   /* Hairline borders: translucent, never solid grey */
-  --line: rgba(255, 255, 255, 0.09);
-  --line-2: rgba(255, 255, 255, 0.17);
+  --zai-line: rgba(255, 255, 255, 0.09);
+  --zai-line-2: rgba(255, 255, 255, 0.17);
 
-  /* Text: 18.03:1 / 7.59:1 / 6.47:1 on --bg */
-  --text: #f3f5fa;
-  --muted: #98a1b5;
-  --dim: #8994ad;
+  /* Text: 18.03:1 / 7.59:1 / 6.47:1 on --zai-bg */
+  --zai-text: #f3f5fa;
+  --zai-muted: #98a1b5;
+  --zai-dim: #8994ad;
 
   /* Warm Gold primary + Cool Steel secondary accents */
-  --accent: #f5c518;
-  --accent-2: #ff9f1c;
-  --accent-glow: rgba(245, 197, 24, 0.24);
-  --shield: #2ee88a;
-  --shield-glow: rgba(46, 232, 138, 0.22);
-  --danger: #ff5c72;
-  --danger-glow: rgba(255, 92, 114, 0.22);
-  --adult: #ff4d7d;
+  --zai-accent: #f5c518;
+  --zai-accent-2: #ff9f1c;
+  --zai-accent-glow: rgba(245, 197, 24, 0.24);
+  --zai-shield: #2ee88a;
+  --zai-shield-glow: rgba(46, 232, 138, 0.22);
+  --zai-danger: #ff5c72;
+  --zai-danger-glow: rgba(255, 92, 114, 0.22);
+  --zai-restricted: #ff4d7d;
 
   /* Strict 8px geometry scale */
-  --r-sm: 12px;
-  --r-md: 16px;
-  --r-lg: 22px;
-  --r-xl: 26px;
-  --gutter-outer: 12px;
-  --gutter-content: 28px;
-  --rail-w: 92px;
-  --topbar-h: 64px;
-  --nav-h: 72px;
+  --zai-r-sm: 12px;
+  --zai-r-md: 16px;
+  --zai-r-lg: 22px;
+  --zai-r-xl: 26px;
+  --zai-gutter-outer: 12px;
+  --zai-gutter-content: 28px;
+  --zai-rail-w: 92px;
+  --zai-topbar-h: 64px;
+  --zai-nav-h: 72px;
 
   /* Motion: crisp ease-out only */
-  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --zai-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --zai-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Mobile / Android tokens (android/assets/style.css) */
-  --m-bg: #060812;
-  --m-bg-2: #0b1024;
-  --m-surface: rgba(18, 22, 42, 0.56);
-  --m-surface-2: rgba(24, 28, 54, 0.68);
-  --m-glass: rgba(16, 20, 38, 0.52);
-  --m-glass-heavy: rgba(14, 18, 34, 0.72);
-  --glass-fill: linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(22, 26, 52, 0.44) 55%, rgba(12, 16, 34, 0.58) 100%);
-  --glass-rim: rgba(255, 255, 255, 0.22);
-  --glass-spec: inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(245, 197, 24, 0.10);
-  --m-line: rgba(255, 255, 255, 0.12);
-  --m-line-2: rgba(255, 255, 255, 0.20);
-  --m-muted: #9aa4ba;
-  --m-muted-2: #8994ad;
-  --m-radius: 20px;
-  --card-w: 114px;
-  --m-nav-h: 66px;
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* Mobile / adaptive tokens */
+  --zai-m-bg: #060812;
+  --zai-m-bg-2: #0b1024;
+  --zai-m-surface: rgba(18, 22, 42, 0.56);
+  --zai-m-surface-2: rgba(24, 28, 54, 0.68);
+  --zai-m-glass: rgba(16, 20, 38, 0.52);
+  --zai-m-glass-heavy: rgba(14, 18, 34, 0.72);
+  --zai-glass-fill: linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(22, 26, 52, 0.44) 55%, rgba(12, 16, 34, 0.58) 100%);
+  --zai-glass-rim: rgba(255, 255, 255, 0.22);
+  --zai-glass-spec: inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(245, 197, 24, 0.10);
+  --zai-m-line: rgba(255, 255, 255, 0.12);
+  --zai-m-line-2: rgba(255, 255, 255, 0.20);
+  --zai-m-muted: #9aa4ba;
+  --zai-m-muted-2: #8994ad;
+  --zai-m-radius: 20px;
+  --zai-card-w: 114px;
+  --zai-m-nav-h: 66px;
+  --zai-safe-top: env(safe-area-inset-top, 0px);
+  --zai-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* ------------------------------------------------------------- 2. base shell */
@@ -82,7 +82,7 @@ html, body {
   margin: 0;
   height: 100%;
   background: transparent;
-  color: var(--text);
+  color: var(--zai-text);
   font: 14px/1.5 "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -91,12 +91,13 @@ html, body {
 
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
-.hidden { display: none !important; }
+.zai-hidden, .hidden { display: none !important; }
 
-/* Vivid Rich Color CSS mesh: the Mobile/TV backdrop and the WebGL2 fallback.
+/* Vivid Rich Color CSS mesh: Mobile/TV backdrop and WebGL2 fallback.
    Painted instantly, zero shader cost, GPU-composited. */
-#appBg,
-.liquid-glass-canvas {
+#zaiAppBg,
+.zai-app-bg,
+.zai-liquid-glass-canvas {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -108,7 +109,8 @@ button { cursor: pointer; }
   background: transparent;
 }
 
-#appBg {
+#zaiAppBg,
+.zai-app-bg {
   background:
     radial-gradient(64% 52% at 18% 22%, rgba(46, 58, 184, 0.46), transparent 72%),
     radial-gradient(58% 50% at 82% 24%, rgba(138, 46, 219, 0.40), transparent 72%),
@@ -118,7 +120,10 @@ button { cursor: pointer; }
 }
 
 /* When the shader owns the backdrop, hide the CSS mesh so it cannot double up. */
-html[data-glass-engine="webgl2"] #appBg { background: transparent; }
+html[data-glass-engine="webgl2"] #zaiAppBg,
+html[data-glass-engine="webgl2"] .zai-app-bg {
+  background: transparent;
+}
 
 /* Slim translucent scrollbars */
 * { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.16) transparent; }
@@ -128,20 +133,20 @@ html[data-glass-engine="webgl2"] #appBg { background: transparent; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
 
 /* ------------------------------------------------- 3. floating rail + topbar */
-.shell-rail {
+.zai-shell-rail {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  grid-template-columns: var(--zai-rail-w) minmax(0, 1fr);
   height: 100vh;
   width: 100vw;
   overflow: hidden;
-  padding: var(--gutter-outer);
-  gap: var(--gutter-outer);
+  padding: var(--zai-gutter-outer);
+  gap: var(--zai-gutter-outer);
   background: transparent;
 }
 
-.shell-body {
+.zai-shell-body {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -150,11 +155,11 @@ html[data-glass-engine="webgl2"] #appBg { background: transparent; }
   background: transparent;
 }
 
-#main, #content { background: transparent; }
+#zaiMain, #zaiContent { background: transparent; }
 
 /* Floating slim rounded left icon rail */
-.side-rail {
-  width: var(--rail-w);
+.zai-side-rail {
+  width: var(--zai-rail-w);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -165,7 +170,7 @@ html[data-glass-engine="webgl2"] #appBg { background: transparent; }
   min-height: 0;
 }
 
-.rail-nav {
+.zai-rail-nav {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -176,7 +181,7 @@ html[data-glass-engine="webgl2"] #appBg { background: transparent; }
   padding-top: 6px;
 }
 
-.rail-btn {
+.zai-rail-btn {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -191,9 +196,9 @@ html[data-glass-engine="webgl2"] #appBg { background: transparent; }
   font-size: 10px;
   font-weight: 700;
   white-space: nowrap;
-  transition: transform 160ms var(--ease-spring), background 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
+  transition: transform 160ms var(--zai-ease-spring), background 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
 }
-.rail-btn svg {
+.zai-rail-btn svg {
   width: 20px;
   height: 20px;
   fill: none;
@@ -202,37 +207,37 @@ html[data-glass-engine="webgl2"] #appBg { background: transparent; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.rail-btn:hover {
+.zai-rail-btn:hover {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.09);
   transform: translateY(-1px);
 }
-.rail-btn:active { transform: scale(0.97); }
-.rail-btn.active {
-  color: var(--accent);
+.zai-rail-btn:active { transform: scale(0.97); }
+.zai-rail-btn.active {
+  color: var(--zai-accent);
   background: rgba(245, 197, 24, 0.16);
   border-color: rgba(245, 197, 24, 0.40);
   box-shadow: 0 6px 18px rgba(245, 197, 24, 0.16);
 }
-.rail-btn.nav-more-content.active {
+.zai-rail-btn.is-restricted.active {
   color: #ff8aad;
   background: rgba(255, 77, 125, 0.16);
   border-color: rgba(255, 77, 125, 0.42);
 }
 
 /* Symmetric 3-column top bar, mathematically centered search pill */
-.glass-topbar {
+.zai-glass-topbar {
   flex: 0 0 auto;
-  height: var(--topbar-h);
+  height: var(--zai-topbar-h);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 520px) minmax(0, 1fr);
   align-items: center;
   gap: 16px;
-  padding: 0 var(--gutter-content);
+  padding: 0 var(--zai-gutter-content);
   z-index: 40;
 }
 
-.global-search-pill {
+.zai-search-pill {
   justify-self: center;
   width: 100%;
   display: flex;
@@ -243,34 +248,34 @@ html[data-glass-engine="webgl2"] #appBg { background: transparent; }
   border-radius: 999px;
   transition: border-color 180ms ease-out, box-shadow 180ms ease-out;
 }
-.global-search-pill:focus-within {
+.zai-search-pill:focus-within {
   border-color: rgba(245, 197, 24, 0.56);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 0 3px rgba(245, 197, 24, 0.15);
 }
-.global-search-pill input {
+.zai-search-pill input {
   flex: 1 1 auto;
   min-width: 120px;
   background: transparent;
   border: 0;
   outline: 0;
-  color: var(--text);
+  color: var(--zai-text);
   font-size: 13.5px;
   font-weight: 500;
 }
-.global-search-pill input::placeholder { color: #9aa4ba; }
-.search-kbd {
+.zai-search-pill input::placeholder { color: #9aa4ba; }
+.zai-search-kbd {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 10.5px;
   font-weight: 700;
   padding: 3px 7px;
   border-radius: 7px;
-  color: var(--muted);
+  color: var(--zai-muted);
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--line);
+  border: 1px solid var(--zai-line);
 }
 
 /* 12px outer gutter / 28px content gutter */
-#content { padding: 8px var(--gutter-content) 68px; }
+#zaiContent { padding: 8px var(--zai-gutter-content) 68px; }
 
 /* ------------------------------------------- 4. WebGL2 glass surface contract */
 /* The shader fills the glass. CSS keeps only the crisp physical rim. */
@@ -290,7 +295,8 @@ html[data-glass-engine="css"] [data-glass] {
   backdrop-filter: blur(14px) saturate(145%);
   -webkit-backdrop-filter: blur(14px) saturate(145%);
 }
-html[data-glass-engine="css"] #appBg {
+html[data-glass-engine="css"] #zaiAppBg,
+html[data-glass-engine="css"] .zai-app-bg {
   background:
     radial-gradient(62% 52% at 18% 22%, rgba(46, 58, 184, 0.42), transparent 72%),
     radial-gradient(56% 48% at 82% 24%, rgba(138, 46, 219, 0.36), transparent 72%),
@@ -304,11 +310,11 @@ html[data-glass-engine="css"] #appBg {
    DO NOT put data-glass on these. WebGL2 renders at z-index 0 below the DOM,
    so sampling them strips backdrop-filter and lets content bleed through text.
    NEVER replace this with an opaque rgba(...,0.85-0.90) dark slab.        */
-.frosted-drawer,
-.frosted-modal,
-.vpn-panel-card,
-#vpnPanel .vpn-panel-card,
-.modal .box {
+.zai-frosted-drawer,
+.zai-frosted-modal,
+.zai-drawer-card,
+#zaiDrawerPanel .zai-drawer-card,
+.zai-modal .zai-modal-box {
   border-radius: 24px;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(22, 26, 48, 0.34) 50%, rgba(12, 16, 32, 0.44) 100%);
   backdrop-filter: blur(44px) saturate(210%) brightness(1.06);
@@ -322,8 +328,8 @@ html[data-glass-engine="css"] #appBg {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
-/* Slide-over drawer geometry (#vpnPanel in the shipped app) */
-.vpn-panel {
+/* Slide-over drawer geometry */
+.zai-drawer-panel {
   position: fixed;
   top: 14px;
   right: 14px;
@@ -336,16 +342,16 @@ html[data-glass-engine="css"] #appBg {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: transform 260ms var(--ease-spring), opacity 220ms ease-out, visibility 220ms ease-out;
+  transition: transform 260ms var(--zai-ease-spring), opacity 220ms ease-out, visibility 220ms ease-out;
   will-change: transform, opacity;
 }
-.vpn-panel.open {
+.zai-drawer-panel.open {
   transform: translateX(0);
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
-.vpn-panel-card {
+.zai-drawer-card {
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -354,16 +360,16 @@ html[data-glass-engine="css"] #appBg {
 }
 
 /* Soft dim scrim behind overlays: light, never a blackout */
-.modal,
-.modal-backdrop {
+.zai-modal,
+.zai-modal-backdrop {
   background: rgba(6, 8, 18, 0.26);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
 /* Player chrome: heavier scrim, still translucent */
-.pbar,
-.p-torrent-hud {
+.zai-player-bar,
+.zai-player-hud {
   border-radius: 22px;
   background: linear-gradient(160deg, rgba(16, 20, 34, 0.84), rgba(10, 13, 24, 0.90));
   backdrop-filter: blur(36px) saturate(190%);
@@ -373,7 +379,7 @@ html[data-glass-engine="css"] #appBg {
 }
 
 /* ------------------------------------------------- 6. borderless 2:3 cards */
-.row-scroll {
+.zai-row-scroll {
   display: flex;
   gap: 18px;
   overflow-x: auto;
@@ -383,27 +389,27 @@ html[data-glass-engine="css"] #appBg {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
-.row-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.zai-row-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 /* Right-edge CSS mask fade (+ left twin once scrolled) */
-.row-scroll.has-right-fade {
+.zai-row-scroll.has-right-fade {
   mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 42px), transparent 100%);
   -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 42px), transparent 100%);
 }
-.row-scroll.has-left-fade {
+.zai-row-scroll.has-left-fade {
   mask-image: linear-gradient(90deg, transparent 0%, #000 28px, #000 100%);
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28px, #000 100%);
 }
-.row-scroll.has-left-fade.has-right-fade {
+.zai-row-scroll.has-left-fade.has-right-fade {
   mask-image: linear-gradient(90deg, transparent 0%, #000 28px, #000 calc(100% - 42px), transparent 100%);
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28px, #000 calc(100% - 42px), transparent 100%);
 }
 
-.card, .card * {
+.zai-card, .zai-card * {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-.card {
+.zai-card {
   position: relative;
   flex: 0 0 auto;
   width: clamp(148px, calc((100% - 5 * 18px) / 6), 192px);
@@ -415,12 +421,12 @@ html[data-glass-engine="css"] #appBg {
   cursor: pointer;
   scroll-snap-align: start;
   transform: translate3d(0, 0, 0);
-  transition: transform 200ms var(--ease-spring);
+  transition: transform 200ms var(--zai-ease-spring);
 }
-.card:hover { transform: translate3d(0, -4px, 0); z-index: 4; }
-.card:active { transform: translate3d(0, -1px, 0) scale(0.97); }
+.zai-card:hover { transform: translate3d(0, -4px, 0); z-index: 4; }
+.zai-card:active { transform: translate3d(0, -1px, 0) scale(0.97); }
 
-.card .art {
+.zai-card .zai-card-art {
   position: relative;
   width: 100%;
   aspect-ratio: 2 / 3;
@@ -429,17 +435,17 @@ html[data-glass-engine="css"] #appBg {
   border: 1.5px solid rgba(255, 255, 255, 0.09);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
   overflow: hidden;
-  transition: transform 200ms var(--ease-spring), border-color 180ms ease-out, box-shadow 200ms var(--ease-spring);
+  transition: transform 200ms var(--zai-ease-spring), border-color 180ms ease-out, box-shadow 200ms var(--zai-ease-spring);
 }
-.card:hover .art {
-  border-color: var(--accent);
+.zai-card:hover .zai-card-art {
+  border-color: var(--zai-accent);
   box-shadow: 0 18px 36px rgba(0, 0, 0, 0.56), 0 0 18px rgba(245, 197, 24, 0.22);
 }
 
 /* Zero resting corner badge clutter; zero lazy-load shimmer on cards */
-.card .badge { display: none; }
-.card .meta { padding: 8px 2px 2px; min-height: 44px; }
-.card .t {
+.zai-card .zai-badge { display: none; }
+.zai-card .zai-card-meta { padding: 8px 2px 2px; min-height: 44px; }
+.zai-card .zai-card-title {
   display: block;
   font-size: 13px;
   font-weight: 700;
@@ -450,21 +456,21 @@ html[data-glass-engine="css"] #appBg {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.card .s {
+.zai-card .zai-card-sub {
   margin-top: 2px;
   font-size: 11.5px;
   line-height: 1.35;
   height: 16px;
   min-height: 16px;
-  color: var(--muted);
+  color: var(--zai-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 /* Frosted circular chevrons over a hidden native scrollbar */
-.row { position: relative; }
-.row-nav {
+.zai-row { position: relative; }
+.zai-row-nav {
   position: absolute;
   top: calc(50% - 14px);
   transform: translateY(-50%) scale(0.94);
@@ -483,9 +489,9 @@ html[data-glass-engine="css"] #appBg {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 180ms ease-out, transform 200ms var(--ease-spring), background 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out, box-shadow 180ms ease-out;
+  transition: opacity 180ms ease-out, transform 200ms var(--zai-ease-spring), background 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out, box-shadow 180ms ease-out;
 }
-.row-nav svg {
+.zai-row-nav svg {
   width: 20px;
   height: 20px;
   fill: none;
@@ -494,40 +500,40 @@ html[data-glass-engine="css"] #appBg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.row:not(:hover) .row-nav:not(.is-edge) {
+.zai-row:not(:hover) .zai-row-nav:not(.is-edge) {
   opacity: 0.42;
   pointer-events: auto;
   transform: translateY(-50%) scale(0.96);
 }
-.row:hover .row-nav:not(.is-edge),
-.row:focus-within .row-nav:not(.is-edge) {
+.zai-row:hover .zai-row-nav:not(.is-edge),
+.zai-row:focus-within .zai-row-nav:not(.is-edge) {
   opacity: 1;
   pointer-events: auto;
   transform: translateY(-50%) scale(1);
 }
-.row-nav.is-edge { opacity: 0 !important; pointer-events: none !important; }
-.row-nav.prev { left: 10px; }
-.row-nav.next { right: 10px; }
-.row-nav:hover {
+.zai-row-nav.is-edge { opacity: 0 !important; pointer-events: none !important; }
+.zai-row-nav.prev { left: 10px; }
+.zai-row-nav.next { right: 10px; }
+.zai-row-nav:hover {
   background: rgba(245, 197, 24, 0.22);
   border-color: rgba(245, 197, 24, 0.56);
-  color: var(--accent);
+  color: var(--zai-accent);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.54), 0 0 18px rgba(245, 197, 24, 0.18);
   transform: translateY(-50%) scale(1.06);
 }
-.row-nav:active { transform: translateY(-50%) scale(0.95); }
+.zai-row-nav:active { transform: translateY(-50%) scale(0.95); }
 
 /* --------------------------------------------- 7. split-pane detail + sticky */
-.detail-split-wrap {
+.zai-detail-split-wrap {
   position: relative;
   min-height: calc(100vh - 104px);
   border-radius: 24px;
   overflow: hidden;
   padding: 28px 30px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--zai-line);
   background: transparent;
 }
-.detail-backdrop {
+.zai-detail-backdrop {
   position: absolute;
   inset: 0;
   background-size: cover;
@@ -536,11 +542,11 @@ html[data-glass-engine="css"] #appBg {
   transform: scale(1.03);
   transition: opacity 0.35s ease;
 }
-html[data-glass-engine="webgl2"][data-live-bg="image"] .detail-backdrop {
+html[data-glass-engine="webgl2"][data-live-bg="image"] .zai-detail-backdrop {
   opacity: 0;
   pointer-events: none;
 }
-.detail-vignette {
+.zai-detail-vignette {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -549,7 +555,7 @@ html[data-glass-engine="webgl2"][data-live-bg="image"] .detail-backdrop {
     linear-gradient(90deg, rgba(8, 10, 16, 0.92) 0%, rgba(8, 10, 16, 0.70) 48%, rgba(8, 10, 16, 0.14) 100%),
     linear-gradient(180deg, rgba(8, 10, 16, 0.76) 0%, rgba(8, 10, 16, 0.14) 24%, rgba(8, 10, 16, 0.18) 66%, rgba(8, 10, 16, 0.86) 100%);
 }
-.detail-split {
+.zai-detail-split {
   position: relative;
   z-index: 2;
   display: grid;
@@ -557,13 +563,13 @@ html[data-glass-engine="webgl2"][data-live-bg="image"] .detail-backdrop {
   gap: 28px;
   align-items: start;
 }
-.detail-left {
+.zai-detail-left {
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding-top: 8px;
 }
-.detail-logo {
+.zai-detail-logo {
   max-width: 380px;
   max-height: 98px;
   width: auto;
@@ -572,14 +578,14 @@ html[data-glass-engine="webgl2"][data-live-bg="image"] .detail-backdrop {
   object-position: left center;
   filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.55));
 }
-.detail-title-fallback {
+.zai-detail-title {
   margin: 0;
   font-size: clamp(28px, 3.6vw, 46px);
   font-weight: 900;
   letter-spacing: -0.035em;
   line-height: 1.05;
 }
-.detail-meta-line {
+.zai-detail-meta-line {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -588,22 +594,22 @@ html[data-glass-engine="webgl2"][data-live-bg="image"] .detail-backdrop {
   font-weight: 650;
   color: #cbd5e1;
 }
-.detail-meta-line .rate-pill {
-  color: var(--accent);
+.zai-detail-meta-line .zai-rate-pill {
+  color: var(--zai-accent);
   background: rgba(245, 197, 24, 0.16);
   border: 1px solid rgba(245, 197, 24, 0.36);
   padding: 3px 9px;
   border-radius: 999px;
   font-weight: 800;
 }
-.detail-synopsis {
+.zai-detail-synopsis {
   margin: 0;
   font-size: 13.8px;
   line-height: 1.64;
   max-width: 620px;
   color: #e9eef8;
 }
-.detail-glass-pane {
+.zai-detail-glass-pane {
   border-radius: 24px;
   padding: 18px;
   max-height: calc(100vh - 156px);
@@ -614,7 +620,7 @@ html[data-glass-engine="webgl2"][data-live-bg="image"] .detail-backdrop {
 }
 
 /* Sticky two-column settings */
-.settings-page {
+.zai-settings-page {
   width: 100%;
   max-width: none;
   margin: 0;
@@ -623,7 +629,7 @@ html[data-glass-engine="webgl2"][data-live-bg="image"] .detail-backdrop {
   gap: 24px;
   align-items: start;
 }
-.settings-nav {
+.zai-settings-nav {
   height: fit-content;
   align-self: start;
   position: sticky;
@@ -640,7 +646,7 @@ html[data-glass-engine="webgl2"][data-live-bg="image"] .detail-backdrop {
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
-.settings-nav-btn {
+.zai-settings-nav-btn {
   text-align: left;
   border: 0;
   background: transparent;
@@ -649,15 +655,15 @@ html[data-glass-engine="webgl2"][data-live-bg="image"] .detail-backdrop {
   font-weight: 700;
   padding: 10px 13px;
   border-radius: 11px;
-  transition: transform 160ms var(--ease-spring), background 160ms ease-out, color 160ms ease-out;
+  transition: transform 160ms var(--zai-ease-spring), background 160ms ease-out, color 160ms ease-out;
 }
-.settings-nav-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
-.settings-nav-btn:active { transform: scale(0.97); }
-.settings-nav-btn.active {
+.zai-settings-nav-btn:hover { color: var(--zai-text); background: rgba(255, 255, 255, 0.08); }
+.zai-settings-nav-btn:active { transform: scale(0.97); }
+.zai-settings-nav-btn.active {
   color: #0b0c0f;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: linear-gradient(135deg, var(--zai-accent), var(--zai-accent-2));
 }
-.settings-panel {
+.zai-settings-panel {
   padding: 24px;
   border-radius: 20px;
   background: rgba(16, 20, 36, 0.42);
@@ -672,16 +678,16 @@ html[data-glass-engine="webgl2"][data-live-bg="image"] .detail-backdrop {
 
 /* ----------------------------------------------- 8. mobile / phone / tablet */
 @media (max-width: 960px) {
-  .detail-split { grid-template-columns: 1fr; }
-  .settings-page { grid-template-columns: 1fr; }
-  .glass-topbar { grid-template-columns: minmax(0, 1fr) minmax(240px, 520px) minmax(0, 1fr); }
-  .search-kbd { display: none; }
+  .zai-detail-split { grid-template-columns: 1fr; }
+  .zai-settings-page { grid-template-columns: 1fr; }
+  .zai-glass-topbar { grid-template-columns: minmax(0, 1fr) minmax(240px, 520px) minmax(0, 1fr); }
+  .zai-search-kbd { display: none; }
 }
 
 /* Secondary top bar + floating dock, translucency reserved for chrome only */
-.mobile-topbar {
+.zai-mobile-topbar {
   position: fixed;
-  top: calc(8px + var(--safe-top));
+  top: calc(8px + var(--zai-safe-top));
   left: 10px;
   right: 10px;
   z-index: 25;
@@ -692,30 +698,30 @@ html[data-glass-engine="webgl2"][data-live-bg="image"] .detail-backdrop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--glass-fill);
+  background: var(--zai-glass-fill);
   backdrop-filter: blur(28px) saturate(185%);
   -webkit-backdrop-filter: blur(28px) saturate(185%);
-  border: 1px solid var(--glass-rim);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.38), var(--glass-spec);
+  border: 1px solid var(--zai-glass-rim);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.38), var(--zai-glass-spec);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.mobile-dock {
+.zai-mobile-dock {
   position: fixed;
   left: 12px;
   right: 12px;
-  bottom: calc(10px + var(--safe-bottom));
-  height: var(--m-nav-h);
+  bottom: calc(10px + var(--zai-safe-bottom));
+  height: var(--zai-m-nav-h);
   border-radius: 24px;
-  background: var(--glass-fill);
+  background: var(--zai-glass-fill);
   backdrop-filter: blur(26px) saturate(180%);
   -webkit-backdrop-filter: blur(26px) saturate(180%);
-  border: 1px solid var(--glass-rim);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36), var(--glass-spec);
+  border: 1px solid var(--zai-glass-rim);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36), var(--zai-glass-spec);
 }
 
 /* Bottom sheet: same 44px frosted recipe, top edge specular only */
-.sheet-panel {
+.zai-sheet-panel {
   position: absolute;
   left: 0;
   right: 0;
@@ -730,12 +736,12 @@ html[data-glass-engine="webgl2"][data-live-bg="image"] .detail-backdrop {
   border-top: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow: 0 -24px 70px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.34);
   transform: translate3d(0, 102%, 0);
-  transition: transform 0.36s var(--ease-spring);
-  padding-bottom: calc(18px + var(--safe-bottom));
+  transition: transform 0.36s var(--zai-ease-spring);
+  padding-bottom: calc(18px + var(--zai-safe-bottom));
   will-change: transform;
 }
-.sheet.open .sheet-panel { transform: translate3d(0, 0, 0); }
-.sheet-backdrop {
+.zai-sheet.open .zai-sheet-panel { transform: translate3d(0, 0, 0); }
+.zai-sheet-backdrop {
   position: absolute;
   inset: 0;
   background: rgba(5, 7, 12, 0.62);
@@ -744,25 +750,25 @@ html[data-glass-engine="webgl2"][data-live-bg="image"] .detail-backdrop {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
-.sheet.open .sheet-backdrop { opacity: 1; }
+.zai-sheet.open .zai-sheet-backdrop { opacity: 1; }
 
 /* Mobile poster card: 2:3 with hairline, still zero blur */
 @media (max-width: 899px) {
-  .card .art {
+  .zai-card .zai-card-art {
     aspect-ratio: 2 / 3;
     border: 1.5px solid rgba(255, 255, 255, 0.11);
     border-radius: 12px;
     background: linear-gradient(145deg, rgba(30, 36, 68, 0.72), rgba(14, 17, 34, 0.88));
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
   }
-  .card:active .art { transform: scale(0.97); }
+  .zai-card:active .zai-card-art { transform: scale(0.97); }
 }
 
 /* Tablet / large-phone left icon rail: stationary chrome, real blur allowed */
 @media (min-width: 900px) {
-  .v2-rail {
+  .zai-compact-rail {
     position: fixed;
-    top: calc(70px + var(--safe-top));
+    top: calc(70px + var(--zai-safe-top));
     left: 12px;
     bottom: 14px;
     width: 80px;
@@ -773,55 +779,55 @@ html[data-glass-engine="webgl2"][data-live-bg="image"] .detail-backdrop {
     gap: 5px;
     padding: 10px 6px;
     border-radius: 22px;
-    background: var(--glass-fill);
-    border: 1px solid var(--glass-rim);
-    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36), var(--glass-spec);
+    background: var(--zai-glass-fill);
+    border: 1px solid var(--zai-glass-rim);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36), var(--zai-glass-spec);
     backdrop-filter: blur(26px) saturate(180%);
     -webkit-backdrop-filter: blur(26px) saturate(180%);
   }
 }
 
 /* MANDATORY mobile perf: zero blur on anything that scrolls, plus paint isolation */
-.chip, .badge, .match-chip, .card, .card *, .hero-pill, .hero-badge span,
-.dl-item-card, .dl-done-card, .tor-row, .wa-ch, .rd-card {
+.zai-chip, .zai-badge, .zai-match-chip, .zai-card, .zai-card *, .zai-hero-pill,
+.zai-list-item, .zai-stream-row, .zai-channel-tile {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-.section, .tor-row, .dl-item-card, .dl-done-card, .wa-ch {
+.zai-section, .zai-list-item, .zai-stream-row, .zai-channel-tile {
   content-visibility: auto;
   contain-intrinsic-size: 130px 210px;
 }
-img.card-poster, img.poster, img.thumb { content-visibility: auto; }
+img.zai-poster, img.zai-thumb { content-visibility: auto; }
 
 /* --------------------------------------------------------------- 9. TV tier */
-/* Root gets .tv-mode from the platform bridge. Everything is 10-foot scaled. */
-html.tv-mode {
-  --card-w: 178px;
-  --nav-h: 76px;
-  --radius: 22px;
+/* Root gets .zai-tv-mode from the platform bridge. Everything is 10-foot scaled. */
+html.zai-tv-mode {
+  --zai-card-w: 178px;
+  --zai-nav-h: 76px;
+  --zai-m-radius: 22px;
   font-size: 17px;
 }
-html.tv-mode body { font-size: 16px; overflow-x: hidden; }
+html.zai-tv-mode body { font-size: 16px; overflow-x: hidden; }
 
-html.tv-mode .topbar {
-  top: calc(22px + var(--safe-top));
+html.zai-tv-mode .zai-topbar {
+  top: calc(22px + var(--zai-safe-top));
   left: 3.2vw;
   right: 3.2vw;
   height: 76px;
   padding: 0 24px;
   border-radius: 24px;
 }
-html.tv-mode .view {
+html.zai-tv-mode .zai-view {
   max-width: 1720px;
-  padding: calc(116px + var(--safe-top)) 2.6vw calc(var(--nav-h) + var(--safe-bottom) + 64px);
+  padding: calc(116px + var(--zai-safe-top)) 2.6vw calc(var(--zai-nav-h) + var(--zai-safe-bottom) + 64px);
   background: transparent;
 }
-html.tv-mode .page-title { font-size: 46px; letter-spacing: -1.2px; }
-html.tv-mode .page-kicker { font-size: 13px; letter-spacing: 3px; }
-html.tv-mode .page-sub { font-size: 16px; }
-html.tv-mode .v2-rail {
+html.zai-tv-mode .zai-page-title { font-size: 46px; letter-spacing: -1.2px; }
+html.zai-tv-mode .zai-page-kicker { font-size: 13px; letter-spacing: 3px; }
+html.zai-tv-mode .zai-page-sub { font-size: 16px; }
+html.zai-tv-mode .zai-compact-rail {
   position: fixed !important;
-  top: calc(114px + var(--safe-top)) !important;
+  top: calc(114px + var(--zai-safe-top)) !important;
   left: 3.2vw !important;
   bottom: 24px !important;
   width: 84px !important;
@@ -833,36 +839,32 @@ html.tv-mode .v2-rail {
   padding: 14px 8px !important;
   border-radius: 24px !important;
 }
-html.tv-mode .v2-rail-btn {
+html.zai-tv-mode .zai-compact-rail-btn {
   width: 66px !important;
   min-height: 58px !important;
   border-radius: 16px !important;
 }
-html.tv-mode .v2-rail-btn.active {
+html.zai-tv-mode .zai-compact-rail-btn.active {
   background: linear-gradient(135deg, #f5c518 0%, #ff9f1c 100%) !important;
   color: #0b0c0f !important;
   box-shadow: 0 8px 24px rgba(245, 197, 24, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.48) !important;
 }
 
 /* Stationary chrome keeps true translucency... */
-html.tv-mode .topbar,
-html.tv-mode .v2-rail,
-html.tv-mode .v2-detail-right,
-html.tv-mode .sheet-panel,
-html.tv-mode .nav-drawer,
-html.tv-mode .age-card,
-html.tv-mode .dl-del-card,
-html.tv-mode .p-similar-tray,
-html.tv-mode .p-torrent-hud,
-html.tv-mode .p-source-sheet,
-html.tv-mode .detail-streams-box,
-html.tv-mode .set-panel,
-html.tv-mode .set-nav,
-html.tv-mode .glass-lab {
-  background: var(--glass-fill);
+html.zai-tv-mode .zai-topbar,
+html.zai-tv-mode .zai-compact-rail,
+html.zai-tv-mode .zai-detail-glass-pane,
+html.zai-tv-mode .zai-sheet-panel,
+html.zai-tv-mode .zai-nav-drawer,
+html.zai-tv-mode .zai-player-tray,
+html.zai-tv-mode .zai-player-hud,
+html.zai-tv-mode .zai-settings-panel,
+html.zai-tv-mode .zai-settings-nav,
+html.zai-tv-mode .zai-glass-lab {
+  background: var(--zai-glass-fill);
   backdrop-filter: blur(22px) saturate(175%);
   -webkit-backdrop-filter: blur(22px) saturate(175%);
-  border: 1px solid var(--glass-rim);
+  border: 1px solid var(--zai-glass-rim);
   box-shadow:
     0 20px 54px rgba(3, 6, 20, 0.46),
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
@@ -870,61 +872,56 @@ html.tv-mode .glass-lab {
 }
 
 /* ...but every D-pad target is blur-free, no exceptions. */
-html.tv-mode .card,
-html.tv-mode .card *,
-html.tv-mode .rd-card,
-html.tv-mode .tor-row,
-html.tv-mode .stream-row,
-html.tv-mode .wa-ch,
-html.tv-mode .chip,
-html.tv-mode .ep {
+html.zai-tv-mode .zai-card,
+html.zai-tv-mode .zai-card *,
+html.zai-tv-mode .zai-list-item,
+html.zai-tv-mode .zai-stream-row,
+html.zai-tv-mode .zai-channel-tile,
+html.zai-tv-mode .zai-chip,
+html.zai-tv-mode .zai-episode-row {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
 /* WebGL2 owns these surfaces; CSS keeps only the specular rim. */
-html.tv-mode[data-glass-engine="webgl2"] [data-glass] {
+html.zai-tv-mode[data-glass-engine="webgl2"] [data-glass] {
   background: transparent !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-html.tv-mode .card,
-html.tv-mode .v2-rail-btn,
-html.tv-mode .chip,
-html.tv-mode .tor-row,
-html.tv-mode .stream-row,
-html.tv-mode .set-nav-tab,
-html.tv-mode .rd-card,
-html.tv-mode .wa-ch {
+html.zai-tv-mode .zai-card,
+html.zai-tv-mode .zai-compact-rail-btn,
+html.zai-tv-mode .zai-chip,
+html.zai-tv-mode .zai-list-item,
+html.zai-tv-mode .zai-stream-row,
+html.zai-tv-mode .zai-settings-nav-btn,
+html.zai-tv-mode .zai-channel-tile {
   transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
   will-change: transform;
 }
 
 /* 3px gold focus ring readable at 3 metres */
-html.tv-mode :focus { outline: 3px solid var(--gold, #f5c518); outline-offset: 3px; }
-html.tv-mode .card:focus { outline: none; }
-html.tv-mode .card:focus .card-poster {
+html.zai-tv-mode :focus { outline: 3px solid var(--zai-accent, #f5c518); outline-offset: 3px; }
+html.zai-tv-mode .zai-card:focus { outline: none; }
+html.zai-tv-mode .zai-card:focus .zai-card-art {
   transform: scale(1.055);
   box-shadow: 0 0 0 4px #f5c518, 0 18px 44px rgba(0, 0, 0, 0.55);
 }
-html.tv-mode .card:focus .card-title { color: #f5c518; }
-html.tv-mode .card:focus,
-html.tv-mode .card.tv-focus,
-html.tv-mode .rd-card:focus,
-html.tv-mode .rd-card.tv-focus {
+html.zai-tv-mode .zai-card:focus .zai-card-title { color: #f5c518; }
+html.zai-tv-mode .zai-card:focus,
+html.zai-tv-mode .zai-card.zai-tv-focus {
   transform: translateY(-4px) scale(1.055) !important;
   outline: 3px solid #f5c518 !important;
   outline-offset: 3px !important;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.62), 0 0 26px rgba(245, 197, 24, 0.36) !important;
 }
-html.tv-mode .v2-rail-btn:focus,
-html.tv-mode .chip:focus,
-html.tv-mode .stream-row:focus,
-html.tv-mode .stream-btn:focus,
-html.tv-mode .set-nav-tab:focus,
-html.tv-mode .tor-row:focus,
-html.tv-mode .wa-ch:focus {
+html.zai-tv-mode .zai-compact-rail-btn:focus,
+html.zai-tv-mode .zai-chip:focus,
+html.zai-tv-mode .zai-stream-row:focus,
+html.zai-tv-mode .zai-settings-nav-btn:focus,
+html.zai-tv-mode .zai-list-item:focus,
+html.zai-tv-mode .zai-channel-tile:focus {
   transform: scale(1.035) !important;
   outline: 2.5px solid #f5c518 !important;
   outline-offset: 2px;
@@ -932,15 +929,15 @@ html.tv-mode .wa-ch:focus {
 
 /* True low-RAM floor (<= 2 GB): drop backdrop-filter everywhere, use the
    pre-tinted obsidian gradient + 1px specular hairline instead of blur. */
-html[data-perf="low-ram"] .topbar,
-html[data-perf="low-ram"] .v2-rail,
-html[data-perf="low-ram"] .sheet-panel,
-html[data-perf="low-ram"] .nav-drawer,
-html[data-perf="low-ram"] .set-panel,
-html[data-perf="low-ram"] .set-nav,
-html[data-perf="low-ram"] .pbar,
-html[data-perf="low-ram"] .vpn-panel-card,
-html[data-perf="low-ram"] .modal .box {
+html[data-perf="low-ram"] .zai-topbar,
+html[data-perf="low-ram"] .zai-compact-rail,
+html[data-perf="low-ram"] .zai-sheet-panel,
+html[data-perf="low-ram"] .zai-nav-drawer,
+html[data-perf="low-ram"] .zai-settings-panel,
+html[data-perf="low-ram"] .zai-settings-nav,
+html[data-perf="low-ram"] .zai-player-bar,
+html[data-perf="low-ram"] .zai-drawer-card,
+html[data-perf="low-ram"] .zai-modal .zai-modal-box {
   background: linear-gradient(155deg, rgba(22, 26, 52, 0.72) 0%, rgba(12, 16, 34, 0.84) 100%);
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;

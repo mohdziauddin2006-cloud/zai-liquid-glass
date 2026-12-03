@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SuperBox Liquid Glass — Live WebGL2 Optical Refraction &amp; Frosted UI Demo</title>
-  <meta name="description" content="Interactive live demo of SuperBox v2.0.0 Rich Classic Liquid Glass: Obsidian Dark + Warm Gold, WebGL2 SDF lens refraction, luminous frosted drawers, and Desktop/Mobile/TV tiers." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b0f'/%3E%3Crect x='4' y='4' width='24' height='24' rx='6' fill='%23f5c518'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='900' fill='%230b0c0f'%3ESB%3C/text%3E%3C/svg%3E" />
+  <title>Zai Liquid Glass — Live WebGL2 Optical Refraction &amp; Frosted UI Demo</title>
+  <meta name="description" content="Interactive live demo of Zai Liquid Glass: Obsidian Dark + Warm Gold, WebGL2 SDF lens refraction, luminous frosted drawers, and Desktop/Mobile/TV tiers." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b0f'/%3E%3Crect x='4' y='4' width='24' height='24' rx='6' fill='%23f5c518'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='15' font-weight='900' fill='%230b0c0f'%3EZ%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./references/tokens.css" />
   <style>
     /* Demo-specific layout & interactive optics lab extensions */
@@ -14,135 +14,135 @@
       user-select: none;
     }
 
-    #content {
+    #zaiContent {
       flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 4px var(--gutter-content) 16px;
+      padding: 2px var(--zai-gutter-content) 10px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 9px;
     }
 
     /* Left rail brand & footer status */
-    .rail-brand {
+    .zai-rail-brand {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
       padding: 14px 4px 10px;
       width: 100%;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--zai-line);
     }
-    .rail-mark {
+    .zai-rail-mark {
       width: 34px;
       height: 34px;
       border-radius: 11px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background: linear-gradient(135deg, var(--zai-accent), var(--zai-accent-2));
       color: #0b0c0f;
       font-weight: 900;
-      font-size: 13px;
+      font-size: 15px;
       letter-spacing: -0.04em;
       box-shadow: 0 8px 20px rgba(245, 197, 24, 0.28);
     }
-    .rail-brand-text {
+    .zai-rail-brand-text {
       font-size: 9.5px;
       font-weight: 850;
       letter-spacing: 0.03em;
       color: #cbd5e1;
       text-transform: uppercase;
     }
-    .rail-footer {
+    .zai-rail-footer {
       width: 100%;
       padding-top: 10px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--zai-line);
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .rail-status-dot {
+    .zai-rail-status-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--shield);
-      box-shadow: 0 0 10px var(--shield-glow);
+      background: var(--zai-shield);
+      box-shadow: 0 0 10px var(--zai-shield-glow);
       display: inline-block;
     }
 
     /* Top bar controls */
-    .topbar-left,
-    .topbar-right {
+    .zai-topbar-left,
+    .zai-topbar-right {
       display: flex;
       align-items: center;
       gap: 8px;
       min-width: 0;
     }
-    .topbar-right {
+    .zai-topbar-right {
       justify-content: flex-end;
     }
 
-    .tier-switch {
+    .zai-tier-switch {
       display: inline-flex;
       align-items: center;
       gap: 3px;
       padding: 3px;
       border-radius: 999px;
       background: rgba(14, 17, 28, 0.56);
-      border: 1px solid var(--line-2);
+      border: 1px solid var(--zai-line-2);
     }
-    .tier-btn {
+    .zai-tier-btn {
       border: 0;
       background: transparent;
-      color: var(--muted);
+      color: var(--zai-muted);
       font-size: 11.5px;
       font-weight: 700;
       padding: 6px 11px;
       border-radius: 999px;
       white-space: nowrap;
-      transition: background 160ms ease-out, color 160ms ease-out, transform 160ms var(--ease-spring);
+      transition: background 160ms ease-out, color 160ms ease-out, transform 160ms var(--zai-ease-spring);
     }
-    .tier-btn:hover { color: var(--text); }
-    .tier-btn:active { transform: scale(0.97); }
-    .tier-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    .zai-tier-btn:hover { color: var(--zai-text); }
+    .zai-tier-btn:active { transform: scale(0.97); }
+    .zai-tier-btn.active {
+      background: linear-gradient(135deg, var(--zai-accent), var(--zai-accent-2));
       color: #0b0c0f;
       box-shadow: 0 4px 14px rgba(245, 197, 24, 0.25);
     }
 
-    .btn-pill {
+    .zai-btn-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       height: 36px;
       padding: 0 13px;
       border-radius: 999px;
-      border: 1px solid var(--line-2);
+      border: 1px solid var(--zai-line-2);
       background: rgba(16, 20, 34, 0.52);
-      color: var(--text);
+      color: var(--zai-text);
       font-size: 12px;
       font-weight: 750;
       white-space: nowrap;
-      transition: border-color 180ms ease-out, background 180ms ease-out, transform 180ms var(--ease-spring), box-shadow 180ms ease-out;
+      transition: border-color 180ms ease-out, background 180ms ease-out, transform 180ms var(--zai-ease-spring), box-shadow 180ms ease-out;
     }
-    .btn-pill:hover {
+    .zai-btn-pill:hover {
       border-color: rgba(255, 255, 255, 0.3);
       background: rgba(255, 255, 255, 0.09);
       transform: translateY(-1px);
     }
-    .btn-pill:active { transform: scale(0.97); }
-    .btn-pill.gold {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    .zai-btn-pill:active { transform: scale(0.97); }
+    .zai-btn-pill.gold {
+      background: linear-gradient(135deg, var(--zai-accent), var(--zai-accent-2));
       color: #0b0c0f;
       border-color: transparent;
       box-shadow: 0 8px 22px rgba(245, 197, 24, 0.24);
     }
-    .btn-pill.gold:hover {
+    .zai-btn-pill.gold:hover {
       box-shadow: 0 10px 26px rgba(245, 197, 24, 0.36);
     }
-    .btn-pill svg {
+    .zai-btn-pill svg {
       width: 15px;
       height: 15px;
       fill: none;
@@ -154,63 +154,64 @@
     }
 
     /* Section headers */
-    .sec-head {
+    .zai-sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
-    .sec-title-wrap {
+    .zai-sec-title-wrap {
       display: flex;
       align-items: baseline;
       gap: 10px;
     }
-    .sec-kicker {
+    .zai-sec-kicker {
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--zai-accent);
     }
-    .sec-title {
+    .zai-sec-title {
       margin: 0;
       font-size: 17.5px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
-    .sec-note {
+    .zai-sec-note {
       font-size: 12px;
-      color: var(--muted);
+      color: var(--zai-muted);
     }
 
     /* Card artwork SVG container & demo-fit 7-up shelf width */
-    .card {
-      width: clamp(134px, calc((100% - 6 * 16px) / 7), 160px);
+    .zai-card {
+      width: clamp(128px, calc((100% - 6 * 16px) / 7), 146px);
     }
-    .row-scroll {
+    .zai-row-scroll {
       gap: 16px;
+      padding: 2px 0 4px;
     }
-    .card .meta {
+    .zai-card .zai-card-meta {
       padding: 6px 2px 0;
       min-height: 38px;
     }
-    .card .art svg {
+    .zai-card .zai-card-art svg {
       width: 100%;
       height: 100%;
       display: block;
       object-fit: cover;
     }
-    .card.is-selected .art {
-      border-color: var(--accent);
+    .zai-card.is-selected .zai-card-art {
+      border-color: var(--zai-accent);
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.56), 0 0 18px rgba(245, 197, 24, 0.22);
     }
-    .card.is-filtered-out {
+    .zai-card.is-filtered-out {
       opacity: 0.26;
     }
 
     /* Lower split: Draggable Optics Lab + Live Controls Detail Glass Pane */
-    .lab-split {
+    .zai-lab-split {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 410px;
       gap: 20px;
@@ -219,10 +220,10 @@
       min-height: 320px;
     }
 
-    .lab-stage {
+    .zai-lab-stage {
       position: relative;
       border-radius: 24px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--zai-line);
       background:
         radial-gradient(60% 60% at 28% 35%, rgba(46, 58, 184, 0.18), transparent 70%),
         radial-gradient(50% 55% at 78% 70%, rgba(13, 158, 138, 0.16), transparent 72%),
@@ -235,8 +236,8 @@
       min-height: 320px;
     }
 
-    /* Subtle optical calibration grid behind the draggable lenses (not noise/stripes) */
-    .lab-grid-lines {
+    /* Subtle optical calibration grid behind the draggable lenses */
+    .zai-lab-grid-lines {
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -249,7 +250,7 @@
     }
 
     /* Vibrant reference bars inside stage so lens refraction + RGB split are unmistakable */
-    .lab-prism-bars {
+    .zai-lab-prism-bars {
       position: absolute;
       inset: 64px 28px 68px;
       pointer-events: none;
@@ -259,20 +260,20 @@
       gap: 14px;
       opacity: 0.72;
     }
-    .prism-ribbon {
+    .zai-prism-ribbon {
       height: 16px;
       border-radius: 999px;
       background: linear-gradient(90deg, rgba(46, 58, 184, 0.65), rgba(138, 46, 219, 0.75), rgba(245, 197, 24, 0.8), rgba(13, 158, 138, 0.75));
       filter: blur(0.4px);
     }
-    .prism-ribbon.alt {
+    .zai-prism-ribbon.alt {
       width: 78%;
       margin-left: 12%;
       height: 12px;
       background: linear-gradient(90deg, rgba(13, 158, 138, 0.8), rgba(23, 107, 230, 0.78), rgba(255, 92, 114, 0.72));
     }
 
-    .lab-stage-top {
+    .zai-lab-stage-top {
       position: relative;
       z-index: 2;
       display: flex;
@@ -280,23 +281,23 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .lab-hero-title {
+    .zai-lab-hero-title {
       margin: 4px 0 6px;
       font-size: 24px;
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1.1;
     }
-    .lab-hero-sub {
+    .zai-lab-hero-sub {
       margin: 0;
       font-size: 13px;
       color: #cbd5e1;
-      max-width: 480px;
+      max-width: 490px;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
     }
 
     /* Draggable WebGL2 optical glass sample cards */
-    .glass-lab-card {
+    .zai-glass-lab-card {
       position: absolute;
       z-index: 6;
       width: 224px;
@@ -310,14 +311,14 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
       transition: border-color 180ms ease-out;
     }
-    .glass-lab-card:hover {
+    .zai-glass-lab-card:hover {
       border-color: rgba(245, 197, 24, 0.45);
     }
-    .glass-lab-card.is-dragging {
+    .zai-glass-lab-card.is-dragging {
       cursor: grabbing;
       border-color: rgba(245, 197, 24, 0.72);
     }
-    .lab-card-kicker {
+    .zai-lab-card-kicker {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -325,27 +326,27 @@
       font-weight: 800;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--zai-accent);
     }
-    .lab-card-title {
+    .zai-lab-card-title {
       font-size: 15px;
       font-weight: 800;
       letter-spacing: -0.01em;
-      color: var(--text);
+      color: var(--zai-text);
     }
-    .lab-card-meta {
+    .zai-lab-card-meta {
       font-size: 11.5px;
       color: #cbd5e1;
       line-height: 1.4;
     }
-    .lab-card-coords {
+    .zai-lab-card-coords {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 10.5px;
-      color: var(--muted);
+      color: var(--zai-muted);
     }
 
     /* Install bar inside bottom of stage */
-    .install-bar {
+    .zai-install-bar {
       position: relative;
       z-index: 2;
       display: flex;
@@ -355,9 +356,9 @@
       padding: 10px 12px 10px 16px;
       border-radius: 16px;
       background: rgba(10, 12, 22, 0.66);
-      border: 1px solid var(--line-2);
+      border: 1px solid var(--zai-line-2);
     }
-    .install-cmd {
+    .zai-install-cmd {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12.5px;
       color: #f3f5fa;
@@ -366,52 +367,52 @@
       text-overflow: ellipsis;
       user-select: all;
     }
-    .install-cmd .cmd-accent { color: var(--accent); font-weight: 700; }
+    .zai-install-cmd .cmd-accent { color: var(--zai-accent); font-weight: 700; }
 
     /* Right floating WebGL2 inspector pane */
-    .detail-glass-pane {
+    .zai-detail-glass-pane {
       justify-content: space-between;
       max-height: none;
-      padding: 16px 18px;
-      gap: 10px;
+      padding: 13px 16px;
+      gap: 7px;
     }
-    .pane-head {
+    .zai-pane-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
     }
-    .pane-title {
+    .zai-pane-title {
       margin: 2px 0 0;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 850;
       letter-spacing: -0.02em;
     }
-    .controls-list {
+    .zai-controls-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
-    .ctrl-row {
+    .zai-ctrl-row {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
-    .ctrl-label {
+    .zai-ctrl-label {
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--zai-text);
     }
-    .ctrl-val {
+    .zai-ctrl-val {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11.5px;
-      color: var(--accent);
+      color: var(--zai-accent);
       font-weight: 700;
     }
-    .ctrl-range {
+    .zai-ctrl-range {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
@@ -421,55 +422,72 @@
       outline: none;
       cursor: pointer;
     }
-    .ctrl-range::-webkit-slider-thumb {
+    .zai-ctrl-range::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--zai-accent);
       border: 2px solid #0b0c0f;
       box-shadow: 0 2px 10px rgba(245, 197, 24, 0.45);
-      transition: transform 140ms var(--ease-spring);
+      transition: transform 140ms var(--zai-ease-spring);
     }
-    .ctrl-range::-webkit-slider-thumb:hover { transform: scale(1.16); }
+    .zai-ctrl-range::-webkit-slider-thumb:hover { transform: scale(1.16); }
 
-    .pane-actions {
+    .zai-pane-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .telemetry-grid {
+    .zai-telemetry-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 7px;
       padding-top: 8px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--zai-line);
     }
-    .tele-cell {
+    .zai-tele-cell {
       padding: 6px 9px;
       border-radius: 10px;
       background: rgba(8, 10, 18, 0.42);
-      border: 1px solid var(--line);
+      border: 1px solid var(--zai-line);
     }
-    .tele-k {
+    .zai-tele-k {
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--zai-muted);
     }
-    .tele-v {
+    .zai-tele-v {
       margin-top: 2px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--zai-text);
     }
 
+    /* Footer line inside shell */
+    .zai-demo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--zai-muted);
+      padding: 2px 4px 0;
+    }
+    .zai-demo-footer a {
+      color: var(--zai-accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .zai-demo-footer a:hover { text-decoration: underline; }
+
     /* Drawer Scrim + Drawer Inner Layout */
-    .drawer-scrim {
+    .zai-drawer-scrim {
       position: fixed;
       inset: 0;
       z-index: 9500;
@@ -481,13 +499,13 @@
       pointer-events: none;
       transition: opacity 220ms ease-out, visibility 220ms ease-out;
     }
-    .drawer-scrim.open {
+    .zai-drawer-scrim.open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
     }
 
-    .drawer-head {
+    .zai-drawer-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -495,7 +513,7 @@
       padding-bottom: 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     }
-    .drawer-close {
+    .zai-drawer-close {
       width: 34px;
       height: 34px;
       border-radius: 10px;
@@ -505,10 +523,10 @@
       font-size: 18px;
       display: grid;
       place-items: center;
-      transition: background 160ms ease-out, transform 160ms var(--ease-spring);
+      transition: background 160ms ease-out, transform 160ms var(--zai-ease-spring);
     }
-    .drawer-close:hover { background: rgba(255, 255, 255, 0.16); transform: scale(1.05); }
-    .drawer-body {
+    .zai-drawer-close:hover { background: rgba(255, 255, 255, 0.16); transform: scale(1.05); }
+    .zai-drawer-body {
       flex: 1 1 auto;
       overflow-y: auto;
       padding: 12px 0;
@@ -516,25 +534,25 @@
       flex-direction: column;
       gap: 10px;
     }
-    .drawer-block {
+    .zai-drawer-block {
       padding: 11px 13px;
       border-radius: 15px;
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .drawer-block h4 {
+    .zai-drawer-block h4 {
       margin: 0 0 5px;
       font-size: 12.5px;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--zai-accent);
     }
-    .drawer-block p {
+    .zai-drawer-block p {
       margin: 0;
       font-size: 12px;
       line-height: 1.5;
       color: #f1f5f9;
     }
-    .drawer-code {
+    .zai-drawer-code {
       margin: 7px 0 0;
       padding: 8px 10px;
       border-radius: 10px;
@@ -547,13 +565,13 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .contrast-pills {
+    .zai-contrast-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 8px;
     }
-    .c-pill {
+    .zai-c-pill {
       padding: 4px 9px;
       border-radius: 999px;
       font-size: 11px;
@@ -565,180 +583,180 @@
 
     /* Tier simulation visual overrides */
     html[data-perf="mobile"][data-glass-engine="css"] [data-glass] {
-      background: var(--glass-fill) !important;
+      background: var(--zai-glass-fill) !important;
       backdrop-filter: blur(26px) saturate(180%) !important;
       -webkit-backdrop-filter: blur(26px) saturate(180%) !important;
-      border-color: var(--glass-rim) !important;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36), var(--glass-spec) !important;
+      border-color: var(--zai-glass-rim) !important;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36), var(--zai-glass-spec) !important;
     }
-    html.tv-mode [data-glass] {
+    html.zai-tv-mode [data-glass] {
       background: linear-gradient(155deg, rgba(22, 26, 52, 0.72), rgba(12, 16, 34, 0.84)) !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       border: 1px solid rgba(255, 255, 255, 0.22) !important;
     }
-    html.tv-mode .card,
-    html.tv-mode .card *,
-    html.tv-mode .btn-pill,
-    html.tv-mode .tier-btn,
-    html.tv-mode .rail-btn {
+    html.zai-tv-mode .zai-card,
+    html.zai-tv-mode .zai-card *,
+    html.zai-tv-mode .zai-btn-pill,
+    html.zai-tv-mode .zai-tier-btn,
+    html.zai-tv-mode .zai-rail-btn {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
-    html.tv-mode .card {
-      width: var(--card-w);
+    html.zai-tv-mode .zai-card {
+      width: var(--zai-card-w);
     }
 
     @media (max-width: 1140px) {
-      .lab-split { grid-template-columns: 1fr; }
+      .zai-lab-split { grid-template-columns: 1fr; }
       body { overflow-y: auto; }
-      .shell-rail { height: auto; min-height: 100vh; }
+      .zai-shell-rail { height: auto; min-height: 100vh; }
     }
   </style>
 </head>
 <body>
-  <div id="appBg" aria-hidden="true"></div>
+  <div id="zaiAppBg" aria-hidden="true"></div>
 
-  <div class="shell-rail">
+  <div class="zai-shell-rail">
     <!-- 1. Stationary Chrome Allowlist Surface #1: Left Icon Rail -->
-    <aside id="sideRail" class="side-rail" data-glass aria-label="Primary Navigation">
-      <div class="rail-brand">
-        <div class="rail-mark">SB</div>
-        <span class="rail-brand-text">Glass v2</span>
+    <aside id="zaiSideRail" class="zai-side-rail" data-glass aria-label="Zai Liquid Glass Navigation">
+      <div class="zai-rail-brand">
+        <div class="zai-rail-mark">Z</div>
+        <span class="zai-rail-brand-text">Zai Glass</span>
       </div>
 
-      <nav class="rail-nav">
-        <button class="rail-btn active" type="button" data-view="showcase">
+      <nav class="zai-rail-nav">
+        <button class="zai-rail-btn active" type="button" data-view="showcase">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
           <span>Showcase</span>
         </button>
-        <button class="rail-btn" type="button" data-action="focus-optics">
+        <button class="zai-rail-btn" type="button" data-action="focus-optics">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
           <span>Optics</span>
         </button>
-        <button class="rail-btn" type="button" data-action="open-drawer">
+        <button class="zai-rail-btn" type="button" data-action="open-drawer">
           <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg>
           <span>Drawer</span>
         </button>
-        <button class="rail-btn" type="button" data-action="cycle-tier">
+        <button class="zai-rail-btn" type="button" data-action="cycle-tier">
           <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
           <span>Tiers</span>
         </button>
-        <button class="rail-btn" type="button" data-action="copy-install">
+        <button class="zai-rail-btn" type="button" data-action="copy-install">
           <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <span>Install</span>
         </button>
       </nav>
 
-      <div class="rail-footer">
-        <button class="rail-btn" type="button" id="railStatusBtn" data-action="open-drawer" title="Open Frosted Drawer">
-          <span class="rail-status-dot"></span>
+      <div class="zai-rail-footer">
+        <button class="zai-rail-btn" type="button" id="railStatusBtn" data-action="open-drawer" title="Open Frosted Drawer">
+          <span class="zai-rail-status-dot"></span>
           <span id="railEngineLabel">WebGL2</span>
         </button>
       </div>
     </aside>
 
     <!-- Main Shell Body -->
-    <div class="shell-body">
+    <div class="zai-shell-body">
       <!-- Top Bar (64px, 3 symmetric columns) -->
-      <header class="glass-topbar">
-        <div class="topbar-left">
-          <div class="tier-switch" role="group" aria-label="Device Tier Simulator">
-            <button class="tier-btn active" type="button" data-tier="desktop">Desktop WebGL2</button>
-            <button class="tier-btn" type="button" data-tier="mobile">Mobile Stationary Blur</button>
-            <button class="tier-btn" type="button" data-tier="tv">TV Zero-Blur</button>
+      <header class="zai-glass-topbar">
+        <div class="zai-topbar-left">
+          <div class="zai-tier-switch" role="group" aria-label="Device Tier Simulator">
+            <button class="zai-tier-btn active" type="button" data-tier="desktop">Desktop WebGL2</button>
+            <button class="zai-tier-btn" type="button" data-tier="mobile">Mobile Stationary Blur</button>
+            <button class="zai-tier-btn" type="button" data-tier="tv">TV Zero-Blur</button>
           </div>
         </div>
 
         <!-- 2. Stationary Chrome Allowlist Surface #2: Search Pill -->
-        <form id="globalSearchForm" class="global-search-pill" data-glass onsubmit="return false;">
+        <form id="zaiSearchForm" class="zai-search-pill" data-glass onsubmit="return false;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98a1b5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input id="searchInput" type="search" placeholder="Filter 2:3 media cards or press /..." aria-label="Filter media cards" />
-          <span class="search-kbd">/</span>
+          <input id="searchInput" type="search" placeholder="Filter Zai Liquid Glass cards or press /..." aria-label="Filter media cards" />
+          <span class="zai-search-kbd">/</span>
         </form>
 
-        <div class="topbar-right">
-          <button id="openDrawerBtn" class="btn-pill gold" type="button">
+        <div class="zai-topbar-right">
+          <button id="openDrawerBtn" class="zai-btn-pill gold" type="button">
             <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg>
             <span>Open Frosted Drawer</span>
           </button>
-          <button id="copyTopBtn" class="btn-pill" type="button">
+          <button id="copyTopBtn" class="zai-btn-pill" type="button">
             <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             <span id="copyTopLabel">Copy Install</span>
           </button>
         </div>
       </header>
 
-      <main id="content">
+      <main id="zaiContent">
         <!-- Row 1: Borderless 2:3 Media Shelf (Zero backdrop-filter, zero resting badges) -->
         <section aria-label="Borderless Media Shelf">
-          <div class="sec-head">
-            <div class="sec-title-wrap">
-              <span class="sec-kicker">ZERO-BLUR CONTENT SHELF</span>
-              <h2 class="sec-title">Borderless 2:3 Media Cards</h2>
+          <div class="zai-sec-head">
+            <div class="zai-sec-title-wrap">
+              <span class="zai-sec-kicker">ZAI LIQUID GLASS · ZERO-BLUR SHELF</span>
+              <h2 class="zai-sec-title">Borderless 2:3 Media Cards</h2>
             </div>
-            <span class="sec-note">Scrollable cards carry zero backdrop-filter · hover/focus reveals Warm Gold rim</span>
+            <span class="zai-sec-note">Scrollable cards carry zero backdrop-filter · hover/focus reveals Warm Gold rim</span>
           </div>
 
-          <div class="row">
-            <button class="row-nav prev is-edge" type="button" aria-label="Scroll left">
+          <div class="zai-row">
+            <button class="zai-row-nav prev is-edge" type="button" aria-label="Scroll left">
               <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-            <div class="row-scroll has-right-fade" id="mediaRow">
+            <div class="zai-row-scroll has-right-fade" id="mediaRow">
               <!-- Cards populated by script with self-contained 2:3 vector artwork -->
             </div>
-            <button class="row-nav next" type="button" aria-label="Scroll right">
+            <button class="zai-row-nav next" type="button" aria-label="Scroll right">
               <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
           </div>
         </section>
 
         <!-- Row 2: Draggable Optical Lab + Floating Detail/Inspector Glass Pane -->
-        <section class="lab-split" aria-label="WebGL2 Optics Sandbox and Inspector">
-          <div class="lab-stage" id="labStage">
-            <div class="lab-grid-lines" aria-hidden="true"></div>
-            <div class="lab-prism-bars" aria-hidden="true">
-              <div class="prism-ribbon"></div>
-              <div class="prism-ribbon alt"></div>
+        <section class="zai-lab-split" aria-label="Zai WebGL2 Optics Sandbox and Inspector">
+          <div class="zai-lab-stage" id="labStage">
+            <div class="zai-lab-grid-lines" aria-hidden="true"></div>
+            <div class="zai-lab-prism-bars" aria-hidden="true">
+              <div class="zai-prism-ribbon"></div>
+              <div class="zai-prism-ribbon alt"></div>
             </div>
 
-            <div class="lab-stage-top">
+            <div class="zai-lab-stage-top">
               <div>
-                <span class="sec-kicker">LIVE SDF REFRACTION STAGE</span>
-                <h1 class="lab-hero-title">Drag the lenses across the vivid silk mesh</h1>
-                <p class="lab-hero-sub">
-                  Every frame re-reads live DOM rects and maps fragments through <code>uCanvasSize</code> (not raw DPR), keeping glass rims pixel-locked at 100%, 125%, and 150% scaling.
+                <span class="zai-sec-kicker">ZAI LIQUID GLASS · LIVE SDF STAGE</span>
+                <h1 class="zai-lab-hero-title">Drag the lenses across the vivid silk mesh</h1>
+                <p class="zai-lab-hero-sub">
+                  Every frame re-reads live DOM rects and maps fragments through <code>uCanvasSize</code> (not raw DPR), keeping Zai glass rims pixel-locked at 100%, 125%, and 150% scaling.
                 </p>
               </div>
             </div>
 
             <!-- Draggable Glass Lab Cards (top-level siblings, never nested inside data-glass) -->
-            <div class="glass-lab-card" id="labCardA" data-glass style="left: 28px; top: 132px;">
-              <div class="lab-card-kicker">
+            <div class="zai-glass-lab-card" id="labCardA" data-glass style="left: 28px; top: 132px;">
+              <div class="zai-lab-card-kicker">
                 <span>LENS 01 · DRAGGABLE</span>
                 <span>SDF</span>
               </div>
-              <div class="lab-card-title">Chromatic Bevel</div>
-              <div class="lab-card-meta">Drag over the prism bars to inspect R/G/B channel dispersion.</div>
-              <div class="lab-card-coords" id="coordsA">x: 28px · y: 132px</div>
+              <div class="zai-lab-card-title">Chromatic Bevel</div>
+              <div class="zai-lab-card-meta">Drag over the prism bars to inspect R/G/B channel dispersion.</div>
+              <div class="zai-lab-card-coords" id="coordsA">x: 28px · y: 132px</div>
             </div>
 
-            <div class="glass-lab-card" id="labCardB" data-glass style="left: 292px; top: 158px;">
-              <div class="lab-card-kicker">
+            <div class="zai-glass-lab-card" id="labCardB" data-glass style="left: 292px; top: 158px;">
+              <div class="zai-lab-card-kicker">
                 <span>LENS 02 · DRAGGABLE</span>
                 <span>1.06×</span>
               </div>
-              <div class="lab-card-title">Fresnel &amp; Zoom</div>
-              <div class="lab-card-meta">Cool Steel + Warm Gold dual-edge rim with pointer shine.</div>
-              <div class="lab-card-coords" id="coordsB">x: 292px · y: 158px</div>
+              <div class="zai-lab-card-title">Fresnel &amp; Zoom</div>
+              <div class="zai-lab-card-meta">Cool Steel + Warm Gold dual-edge rim with pointer shine.</div>
+              <div class="zai-lab-card-coords" id="coordsB">x: 292px · y: 158px</div>
             </div>
 
-            <div class="install-bar">
-              <code class="install-cmd"><span class="cmd-accent">$</span> npx skills add mohdziauddin2006-cloud/superbox-liquid-glass -g</code>
-              <button id="copyBarBtn" class="btn-pill" type="button">
+            <div class="zai-install-bar">
+              <code class="zai-install-cmd"><span class="cmd-accent">$</span> npx skills add mohdziauddin2006-cloud/zai-liquid-glass -g</code>
+              <button id="copyBarBtn" class="zai-btn-pill" type="button">
                 <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span id="copyBarLabel">Copy Command</span>
               </button>
@@ -746,97 +764,102 @@
           </div>
 
           <!-- 3. Stationary Chrome Allowlist Surface #3: Floating Detail / Inspector Glass Pane -->
-          <aside id="inspectorPane" class="detail-glass-pane" data-glass aria-label="Glass Optics Controls">
+          <aside id="inspectorPane" class="zai-detail-glass-pane" data-glass aria-label="Zai Glass Optics Controls">
             <div>
-              <div class="pane-head">
+              <div class="zai-pane-head">
                 <div>
-                  <span class="sec-kicker">OPTICS UNIFORMS</span>
-                  <h2 class="pane-title">Live Shader Controls</h2>
+                  <span class="zai-sec-kicker">OPTICS UNIFORMS</span>
+                  <h2 class="zai-pane-title">Live Shader Controls</h2>
                 </div>
-                <button id="resetBtn" class="btn-pill" type="button">Reset</button>
+                <button id="resetBtn" class="zai-btn-pill" type="button">Reset</button>
               </div>
             </div>
 
-            <div class="controls-list">
-              <label class="ctrl-row">
-                <span class="ctrl-label"><span>Bend (<code>uBend</code>)</span><span class="ctrl-val" id="valBend">1.40</span></span>
-                <input class="ctrl-range" id="ctrlBend" type="range" min="0" max="4" step="0.05" value="1.4" />
+            <div class="zai-controls-list">
+              <label class="zai-ctrl-row">
+                <span class="zai-ctrl-label"><span>Bend (<code>uBend</code>)</span><span class="zai-ctrl-val" id="valBend">1.40</span></span>
+                <input class="zai-ctrl-range" id="ctrlBend" type="range" min="0" max="4" step="0.05" value="1.4" />
               </label>
-              <label class="ctrl-row">
-                <span class="ctrl-label"><span>Rim / Edge (<code>uRim</code>)</span><span class="ctrl-val" id="valRim">38px</span></span>
-                <input class="ctrl-range" id="ctrlRim" type="range" min="4" max="100" step="1" value="38" />
+              <label class="zai-ctrl-row">
+                <span class="zai-ctrl-label"><span>Rim / Edge (<code>uRim</code>)</span><span class="zai-ctrl-val" id="valRim">38px</span></span>
+                <input class="zai-ctrl-range" id="ctrlRim" type="range" min="4" max="100" step="1" value="38" />
               </label>
-              <label class="ctrl-row">
-                <span class="ctrl-label"><span>Rainbow Split (<code>uRainbow</code>)</span><span class="ctrl-val" id="valRainbow">0.22</span></span>
-                <input class="ctrl-range" id="ctrlRainbow" type="range" min="0" max="0.8" step="0.01" value="0.22" />
+              <label class="zai-ctrl-row">
+                <span class="zai-ctrl-label"><span>Rainbow Split (<code>uRainbow</code>)</span><span class="zai-ctrl-val" id="valRainbow">0.22</span></span>
+                <input class="zai-ctrl-range" id="ctrlRainbow" type="range" min="0" max="0.8" step="0.01" value="0.22" />
               </label>
-              <label class="ctrl-row">
-                <span class="ctrl-label"><span>Zoom (<code>uZoom</code>)</span><span class="ctrl-val" id="valZoom">1.06×</span></span>
-                <input class="ctrl-range" id="ctrlZoom" type="range" min="1" max="1.4" step="0.01" value="1.06" />
+              <label class="zai-ctrl-row">
+                <span class="zai-ctrl-label"><span>Zoom (<code>uZoom</code>)</span><span class="zai-ctrl-val" id="valZoom">1.06×</span></span>
+                <input class="zai-ctrl-range" id="ctrlZoom" type="range" min="1" max="1.4" step="0.01" value="1.06" />
               </label>
-              <label class="ctrl-row">
-                <span class="ctrl-label"><span>Shine (<code>uShine</code>)</span><span class="ctrl-val" id="valShine">0.90</span></span>
-                <input class="ctrl-range" id="ctrlShine" type="range" min="0" max="1.8" step="0.05" value="0.9" />
+              <label class="zai-ctrl-row">
+                <span class="zai-ctrl-label"><span>Shine (<code>uShine</code>)</span><span class="zai-ctrl-val" id="valShine">0.90</span></span>
+                <input class="zai-ctrl-range" id="ctrlShine" type="range" min="0" max="1.8" step="0.05" value="0.9" />
               </label>
             </div>
 
-            <div class="pane-actions">
-              <button id="drawerPaneBtn" class="btn-pill gold" type="button" style="flex: 1 1 auto; justify-content: center;">
+            <div class="zai-pane-actions">
+              <button id="drawerPaneBtn" class="zai-btn-pill gold" type="button" style="flex: 1 1 auto; justify-content: center;">
                 <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg>
                 <span>Open Frosted Drawer</span>
               </button>
             </div>
 
-            <div class="telemetry-grid">
-              <div class="tele-cell">
-                <div class="tele-k">uCanvasSize</div>
-                <div class="tele-v" id="teleCanvas">—</div>
+            <div class="zai-telemetry-grid">
+              <div class="zai-tele-cell">
+                <div class="zai-tele-k">uCanvasSize</div>
+                <div class="zai-tele-v" id="teleCanvas">—</div>
               </div>
-              <div class="tele-cell">
-                <div class="tele-k">DPR (clamped 1.25)</div>
-                <div class="tele-v" id="teleDpr">—</div>
+              <div class="zai-tele-cell">
+                <div class="zai-tele-k">DPR (clamped 1.25)</div>
+                <div class="zai-tele-v" id="teleDpr">—</div>
               </div>
-              <div class="tele-cell">
-                <div class="tele-k">Glass Rects</div>
-                <div class="tele-v" id="teleRects">—</div>
+              <div class="zai-tele-cell">
+                <div class="zai-tele-k">Glass Rects</div>
+                <div class="zai-tele-v" id="teleRects">—</div>
               </div>
-              <div class="tele-cell">
-                <div class="tele-k">Active Tier</div>
-                <div class="tele-v" id="teleTier">Desktop WebGL2</div>
+              <div class="zai-tele-cell">
+                <div class="zai-tele-k">Active Tier</div>
+                <div class="zai-tele-v" id="teleTier">Desktop WebGL2</div>
               </div>
             </div>
           </aside>
         </section>
+
+        <footer class="zai-demo-footer">
+          <span><strong>Zai Liquid Glass</strong> · Zero-dependency WebGL2 SDF &amp; Frosted CSS Design System</span>
+          <span>MIT License · <a href="https://github.com/mohdziauddin2006-cloud/zai-liquid-glass" target="_blank" rel="noopener">mohdziauddin2006-cloud/zai-liquid-glass</a></span>
+        </footer>
       </main>
     </div>
   </div>
 
   <!-- Soft Dim Scrim + Luminous Translucent Frosted Drawer (NO data-glass!) -->
-  <div id="drawerScrim" class="drawer-scrim" aria-hidden="true"></div>
-  <aside id="vpnPanel" class="vpn-panel" aria-label="Luminous Frosted Drawer" aria-hidden="true">
-    <div class="vpn-panel-card">
-      <div class="drawer-head">
+  <div id="drawerScrim" class="zai-drawer-scrim" aria-hidden="true"></div>
+  <aside id="zaiDrawerPanel" class="zai-drawer-panel" aria-label="Zai Liquid Glass Frosted Drawer" aria-hidden="true">
+    <div class="zai-drawer-card">
+      <div class="zai-drawer-head">
         <div>
-          <span class="sec-kicker">CSS BACKDROP-FILTER OVERLAY</span>
-          <h2 class="pane-title" style="margin-top: 4px;">Luminous Frosted Drawer</h2>
+          <span class="zai-sec-kicker">ZAI LIQUID GLASS · FROSTED OVERLAY</span>
+          <h2 class="zai-pane-title" style="margin-top: 4px;">Luminous Frosted Drawer</h2>
         </div>
-        <button id="closeDrawerBtn" class="drawer-close" type="button" aria-label="Close drawer">&times;</button>
+        <button id="closeDrawerBtn" class="zai-drawer-close" type="button" aria-label="Close drawer">&times;</button>
       </div>
 
-      <div class="drawer-body">
-        <div class="drawer-block">
+      <div class="zai-drawer-body">
+        <div class="zai-drawer-block">
           <h4>Why this drawer does NOT use data-glass</h4>
           <p>
-            The WebGL2 shader canvas lives at <code>z-index: 0</code> behind the DOM. Using <code>data-glass</code> on a floating overlay skips <code>backdrop-filter</code> and lets poster artwork behind the drawer bleed straight through text.
+            The WebGL2 shader canvas lives at <code>z-index: 0</code> behind the DOM. Using <code>data-glass</code> on a floating overlay skips <code>backdrop-filter</code> and lets artwork behind the drawer bleed straight through text.
           </p>
         </div>
 
-        <div class="drawer-block">
-          <h4>Shipped Frosted Recipe (No Opaque Black Slabs)</h4>
+        <div class="zai-drawer-block">
+          <h4>Zai Frosted Recipe (No Opaque Black Slabs)</h4>
           <p>
             High-saturation blur lifts the vivid colors underneath into a luminous, legible glass sheet instead of a dead <code>0.88</code> dark slab:
           </p>
-          <pre class="drawer-code">background: linear-gradient(155deg,
+          <pre class="zai-drawer-code">background: linear-gradient(155deg,
   rgba(255,255,255,0.12) 0%,
   rgba(22,26,48,0.34) 50%,
   rgba(12,16,32,0.44) 100%);
@@ -844,27 +867,27 @@ backdrop-filter: blur(44px) saturate(210%) brightness(1.06);
 border: 1px solid rgba(255,255,255,0.24);</pre>
         </div>
 
-        <div class="drawer-block">
+        <div class="zai-drawer-block">
           <h4>Verified Contrast Floor (WCAG 2.1 AAA)</h4>
           <p>Foreground tokens hold high legibility even over bright indigo/gold lobes:</p>
-          <div class="contrast-pills">
-            <span class="c-pill">#f3f5fa · 18.03:1</span>
-            <span class="c-pill">#f5c518 · 12.07:1</span>
-            <span class="c-pill">#98a1b5 · 7.59:1</span>
+          <div class="zai-contrast-pills">
+            <span class="zai-c-pill">#f3f5fa · 18.03:1</span>
+            <span class="zai-c-pill">#f5c518 · 12.07:1</span>
+            <span class="zai-c-pill">#98a1b5 · 7.59:1</span>
           </div>
         </div>
 
-        <div class="drawer-block">
+        <div class="zai-drawer-block">
           <h4>Adaptive Tier Summary</h4>
           <p>
-            <strong>Desktop:</strong> WebGL2 SDF + 5-rect allowlist.<br />
+            <strong>Desktop:</strong> WebGL2 SDF + stationary allowlist.<br />
             <strong>Mobile:</strong> CSS radial mesh + blur on chrome only.<br />
             <strong>TV:</strong> 10-foot 3px gold focus ring, zero blur on targets.
           </p>
         </div>
       </div>
 
-      <button id="closeDrawerFooterBtn" class="btn-pill gold" type="button" style="width: 100%; justify-content: center;">
+      <button id="closeDrawerFooterBtn" class="zai-btn-pill gold" type="button" style="width: 100%; justify-content: center;">
         Close Frosted Drawer (Esc)
       </button>
     </div>
@@ -875,11 +898,11 @@ border: 1px solid rgba(255,255,255,0.24);</pre>
     (function () {
       'use strict';
 
-      var INSTALL_CMD = 'npx skills add mohdziauddin2006-cloud/superbox-liquid-glass -g';
+      var INSTALL_CMD = 'npx skills add mohdziauddin2006-cloud/zai-liquid-glass -g';
       var DEFAULTS = { bend: 1.4, rim: 38, rainbow: 0.22, zoom: 1.06, shine: 0.9 };
       var TITLES = [
-        { title: 'Obsidian Horizon', meta: '2026 · 4K HDR', c1: '#1d2b64', c2: '#f5c518', c3: '#0d9e8a' },
-        { title: 'Prism Drift', meta: '2026 · Dolby Vision', c1: '#3b1d72', c2: '#ff5c72', c3: '#2e3ab8' },
+        { title: 'Zai Obsidian Study', meta: '2026 · 4K HDR', c1: '#1d2b64', c2: '#f5c518', c3: '#0d9e8a' },
+        { title: 'Prism Refraction', meta: '2026 · Dolby Vision', c1: '#3b1d72', c2: '#ff5c72', c3: '#2e3ab8' },
         { title: 'Golden Hour Protocol', meta: '2025 · Master', c1: '#162447', c2: '#ff9f1c', c3: '#1f4068' },
         { title: 'Teal Resonance', meta: '2026 · Spatial Audio', c1: '#0a3d42', c2: '#2ee88a', c3: '#176be6' },
         { title: 'Nocturne Silk', meta: '2025 · Director Cut', c1: '#1b1b3a', c2: '#8a2edb', c3: '#f5c518' },
@@ -889,7 +912,7 @@ border: 1px solid rgba(255,255,255,0.24);</pre>
       ];
 
       function makePosterSvg(item, idx) {
-        var svg =
+        return (
           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">' +
             '<defs>' +
               '<linearGradient id="g' + idx + '" x1="0%" y1="0%" x2="100%" y2="100%">' +
@@ -909,8 +932,8 @@ border: 1px solid rgba(255,255,255,0.24);</pre>
             '<rect x="18" y="232" width="44" height="3.5" rx="2" fill="' + item.c2 + '"/>' +
             '<text x="18" y="256" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="800" fill="#f3f5fa">' + item.title.split(' ')[0] + '</text>' +
             '<text x="18" y="274" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#cbd5e1">' + (item.title.split(' ').slice(1).join(' ') || 'Collection') + '</text>' +
-          '</svg>';
-        return svg;
+          '</svg>'
+        );
       }
 
       // Render 2:3 cards
@@ -918,24 +941,24 @@ border: 1px solid rgba(255,255,255,0.24);</pre>
       TITLES.forEach(function (item, idx) {
         var card = document.createElement('button');
         card.type = 'button';
-        card.className = 'card' + (idx === 1 ? ' is-selected' : '');
+        card.className = 'zai-card' + (idx === 1 ? ' is-selected' : '');
         card.setAttribute('data-title', item.title.toLowerCase());
         card.innerHTML =
-          '<div class="art">' + makePosterSvg(item, idx) + '</div>' +
-          '<div class="meta">' +
-            '<span class="t">' + item.title + '</span>' +
-            '<div class="s">' + item.meta + '</div>' +
+          '<div class="zai-card-art">' + makePosterSvg(item, idx) + '</div>' +
+          '<div class="zai-card-meta">' +
+            '<span class="zai-card-title">' + item.title + '</span>' +
+            '<div class="zai-card-sub">' + item.meta + '</div>' +
           '</div>';
         card.addEventListener('click', function () {
-          document.querySelectorAll('.card.is-selected').forEach(function (c) { c.classList.remove('is-selected'); });
+          document.querySelectorAll('.zai-card.is-selected').forEach(function (c) { c.classList.remove('is-selected'); });
           card.classList.add('is-selected');
         });
         mediaRow.appendChild(card);
       });
 
       // Row scroll chevrons + edge mask updates
-      var prevBtn = document.querySelector('.row-nav.prev');
-      var nextBtn = document.querySelector('.row-nav.next');
+      var prevBtn = document.querySelector('.zai-row-nav.prev');
+      var nextBtn = document.querySelector('.zai-row-nav.next');
       function updateRowFades() {
         var maxScroll = mediaRow.scrollWidth - mediaRow.clientWidth;
         var left = mediaRow.scrollLeft > 8;
@@ -955,7 +978,7 @@ border: 1px solid rgba(255,255,255,0.24);</pre>
       var searchInput = document.getElementById('searchInput');
       searchInput.addEventListener('input', function () {
         var q = searchInput.value.trim().toLowerCase();
-        document.querySelectorAll('#mediaRow .card').forEach(function (c) {
+        document.querySelectorAll('#mediaRow .zai-card').forEach(function (c) {
           var match = !q || c.getAttribute('data-title').indexOf(q) >= 0;
           c.classList.toggle('is-filtered-out', !match);
         });
@@ -970,9 +993,9 @@ border: 1px solid rgba(255,255,255,0.24);</pre>
       });
 
       // Initialize WebGL2 Liquid Glass engine (strictly top-level allowlist)
-      var GLASS_SELECTOR = '#sideRail, #globalSearchForm, .detail-glass-pane, .glass-lab-card';
-      if (window.SuperBoxGlass) {
-        window.SuperBoxGlass.init({
+      var GLASS_SELECTOR = '#zaiSideRail, #zaiSearchForm, .zai-detail-glass-pane, .zai-glass-lab-card';
+      if (window.ZaiLiquidGlass) {
+        window.ZaiLiquidGlass.init({
           selector: GLASS_SELECTOR,
           maxRects: 6,
           maxDpr: 1.25
@@ -1003,7 +1026,7 @@ border: 1px solid rgba(255,255,255,0.24);</pre>
           shine: parseFloat(ctrlShine.value)
         };
         syncSliderLabels(next);
-        if (window.SuperBoxGlass) window.SuperBoxGlass.set(next);
+        if (window.ZaiLiquidGlass) window.ZaiLiquidGlass.set(next);
       }
 
       [ctrlBend, ctrlRim, ctrlRainbow, ctrlZoom, ctrlShine].forEach(function (el) {
@@ -1020,8 +1043,8 @@ border: 1px solid rgba(255,255,255,0.24);</pre>
       });
 
       // Initialize slider positions from persisted/default engine state
-      if (window.SuperBoxGlass) {
-        var initCfg = window.SuperBoxGlass.getConfig();
+      if (window.ZaiLiquidGlass) {
+        var initCfg = window.ZaiLiquidGlass.getConfig();
         ctrlBend.value = initCfg.bend;
         ctrlRim.value = initCfg.rim;
         ctrlRainbow.value = initCfg.rainbow;
@@ -1055,7 +1078,7 @@ border: 1px solid rgba(255,255,255,0.24);</pre>
           card.style.left = nextLeft + 'px';
           card.style.top = nextTop + 'px';
           coordEl.textContent = 'x: ' + nextLeft + 'px · y: ' + nextTop + 'px';
-          if (window.SuperBoxGlass) window.SuperBoxGlass.refresh();
+          if (window.ZaiLiquidGlass) window.ZaiLiquidGlass.refresh();
         });
 
         function endDrag() {
@@ -1070,7 +1093,7 @@ border: 1px solid rgba(255,255,255,0.24);</pre>
       makeDraggable(document.getElementById('labCardB'), document.getElementById('coordsB'));
 
       // Luminous Frosted Drawer toggle
-      var drawer = document.getElementById('vpnPanel');
+      var drawer = document.getElementById('zaiDrawerPanel');
       var scrim = document.getElementById('drawerScrim');
       function openDrawer() {
         drawer.classList.add('open');
@@ -1097,37 +1120,37 @@ border: 1px solid rgba(255,255,255,0.24);</pre>
         mobile: 'Mobile Stationary Blur',
         tv: 'TV Zero-Blur'
       };
-      var tierBtns = document.querySelectorAll('.tier-btn');
+      var tierBtns = document.querySelectorAll('.zai-tier-btn');
 
       function setTier(tier) {
         currentTier = tier;
         tierBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tier') === tier); });
         var html = document.documentElement;
-        var canvas = document.getElementById('liquidGlassCanvas');
+        var canvas = document.getElementById('zaiLiquidGlassCanvas');
 
         if (tier === 'desktop') {
-          html.classList.remove('tv-mode');
+          html.classList.remove('zai-tv-mode');
           html.setAttribute('data-perf', 'desktop');
           if (canvas) canvas.style.display = 'block';
-          if (window.SuperBoxGlass) {
-            html.setAttribute('data-glass-engine', window.SuperBoxGlass.supported ? 'webgl2' : 'css');
-            window.SuperBoxGlass.setPaused(false);
-            window.SuperBoxGlass.refresh();
+          if (window.ZaiLiquidGlass) {
+            html.setAttribute('data-glass-engine', window.ZaiLiquidGlass.supported ? 'webgl2' : 'css');
+            window.ZaiLiquidGlass.setPaused(false);
+            window.ZaiLiquidGlass.refresh();
           }
           document.getElementById('railEngineLabel').textContent = 'WebGL2';
         } else if (tier === 'mobile') {
-          html.classList.remove('tv-mode');
+          html.classList.remove('zai-tv-mode');
           html.setAttribute('data-perf', 'mobile');
           html.setAttribute('data-glass-engine', 'css');
-          if (window.SuperBoxGlass) window.SuperBoxGlass.setPaused(true);
+          if (window.ZaiLiquidGlass) window.ZaiLiquidGlass.setPaused(true);
           if (canvas) canvas.style.display = 'none';
           document.querySelectorAll('[data-glass]').forEach(function (el) { el.style.background = ''; });
           document.getElementById('railEngineLabel').textContent = 'Mobile';
         } else {
-          html.classList.add('tv-mode');
+          html.classList.add('zai-tv-mode');
           html.setAttribute('data-perf', 'tv');
           html.setAttribute('data-glass-engine', 'css');
-          if (window.SuperBoxGlass) window.SuperBoxGlass.setPaused(true);
+          if (window.ZaiLiquidGlass) window.ZaiLiquidGlass.setPaused(true);
           if (canvas) canvas.style.display = 'none';
           document.querySelectorAll('[data-glass]').forEach(function (el) { el.style.background = ''; });
           document.getElementById('railEngineLabel').textContent = 'TV 10ft';
@@ -1141,7 +1164,7 @@ border: 1px solid rgba(255,255,255,0.24);</pre>
       });
 
       // Rail shortcuts
-      document.querySelectorAll('.rail-btn[data-action]').forEach(function (btn) {
+      document.querySelectorAll('.zai-rail-btn[data-action]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var act = btn.getAttribute('data-action');
           if (act === 'open-drawer') openDrawer();
@@ -1176,19 +1199,19 @@ border: 1px solid rgba(255,255,255,0.24);</pre>
 
       // Telemetry readout
       function updateTelemetry() {
-        var canvas = document.getElementById('liquidGlassCanvas');
+        var canvas = document.getElementById('zaiLiquidGlassCanvas');
         var rawDpr = window.devicePixelRatio || 1;
         var clampedDpr = Math.min(Math.max(rawDpr, 1), 1.25);
         document.getElementById('teleCanvas').textContent = canvas ? (canvas.width + '×' + canvas.height) : 'CSS tier';
         document.getElementById('teleDpr').textContent = rawDpr.toFixed(2) + ' → ' + clampedDpr.toFixed(2);
-        var rects = window.SuperBoxGlass ? window.SuperBoxGlass.debugRects().length : 0;
+        var rects = window.ZaiLiquidGlass ? window.ZaiLiquidGlass.debugRects().length : 0;
         document.getElementById('teleRects').textContent = rects + ' / 6 active';
       }
       window.addEventListener('resize', updateTelemetry);
       updateTelemetry();
 
       // Expose demo helpers cleanly for automated verification
-      window.SuperBoxDemo = {
+      window.ZaiGlassDemo = {
         openDrawer: openDrawer,
         closeDrawer: closeDrawer,
         setTier: setTier

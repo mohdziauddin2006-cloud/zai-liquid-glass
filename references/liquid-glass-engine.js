@@ -1,7 +1,7 @@
 /* ============================================================================
-   superbox-liquid-glass / liquid-glass-engine.js
+   zai-liquid-glass / liquid-glass-engine.js
    App-agnostic WebGL2 "Vivid Rich Color" liquid-glass refraction engine.
-   Extracted from SuperBox v2.0.0 desktop/liquid-glass.js (DPI-fixed build).
+   DPI-locked build for Zai Liquid Glass.
 
    What it does
      - Draws ONE fixed full-viewport canvas at z-index 0 behind a transparent
@@ -17,8 +17,8 @@
    Usage (plain HTML)
      <script src="liquid-glass-engine.js"></script>
      <script>
-       SuperBoxGlass.init({
-         selector: '#sideRail, #globalSearchForm, .detail-glass-pane',
+       ZaiLiquidGlass.init({
+         selector: '#zaiSideRail, #zaiSearchForm, .zai-detail-glass-pane',
          maxRects: 6,
          maxDpr: 1.25
        });
@@ -26,7 +26,7 @@
 
    Usage (React / Next.js / Vite / Electron)
      import './liquid-glass-engine.js';
-     useEffect(() => { SuperBoxGlass.init({ maxRects: 5 }); return () => SuperBoxGlass.destroy(); }, []);
+     useEffect(() => { ZaiLiquidGlass.init({ maxRects: 5 }); return () => ZaiLiquidGlass.destroy(); }, []);
 
    HARD RULES (do not "optimise" these away)
      1. Fragment coords come from uCanvasSize, never from uDpr.
@@ -39,7 +39,7 @@
 (function (global) {
   'use strict';
 
-  var STORAGE_KEY = 'sb.liquidGlass.v2';
+  var STORAGE_KEY = 'zai.liquidGlass.v2';
   var DEFAULTS = {
     bend: 1.4,
     rim: 38,
@@ -51,9 +51,9 @@
     animSpeed: 1.0,
     background: 'vivid',
     // Stationary top-level chrome only: left rail, top search pill, detail pane.
-    selector: '#sideRail, #globalSearchForm, .detail-glass-pane',
+    selector: '#zaiSideRail, #zaiSearchForm, .zai-detail-glass-pane',
     // Element that, when visible, means "video is playing" -> pause shader.
-    playerSelector: '#playerView, #playerOverlay, video[data-fullscreen-player]',
+    playerSelector: '#zaiPlayerView, #zaiPlayerOverlay, video[data-fullscreen-player]',
     reducedMotion: false
   };
 
@@ -388,10 +388,10 @@
 
   /* ----------------------------------------------------------- node measuring */
   function readTintForNode(el) {
-    if (el.classList.contains('detail-glass-pane') || el.classList.contains('detail-stage')) {
+    if (el.classList.contains('zai-detail-glass-pane') || el.classList.contains('zai-detail-stage')) {
       return [0.045, 0.058, 0.112, 0.36];
     }
-    if (el.classList.contains('glass-lab-card')) {
+    if (el.classList.contains('zai-glass-lab-card')) {
       return [0.06, 0.08, 0.15, 0.24];
     }
     return [0.055, 0.070, 0.125, 0.44];
@@ -486,7 +486,7 @@
       var entry = state.nodes[i];
       var el = entry.el;
       if (!el || el.isConnected !== true) continue;
-      if (el.closest && el.closest('.hidden, [hidden], [aria-hidden="true"]')) continue;
+      if (el.closest && el.closest('.zai-hidden, .hidden, [hidden], [aria-hidden="true"]')) continue;
       if (el.offsetParent === null && entry.pos !== 'fixed') continue;
       if (entry.display === 'none' || entry.visibility === 'hidden') continue;
       if (el.style && (el.style.display === 'none' || el.style.visibility === 'hidden')) continue;
@@ -578,7 +578,7 @@
         if (!pv.paused && !pv.ended && pv.readyState > 2 && pv.getClientRects().length) return true;
         continue;
       }
-      if (!pv.classList.contains('hidden') && getComputedStyle(pv).display !== 'none') return true;
+      if (!pv.classList.contains('zai-hidden') && !pv.classList.contains('hidden') && getComputedStyle(pv).display !== 'none') return true;
     }
     return false;
   }
@@ -716,7 +716,7 @@
 
   function onScrollOrLayout() { drawFrame(performance.now()); }
 
-  function onTransitionEnd(e) {
+  function onTransitionEnd() {
     state.nodeDirty = true;
     requestImmediateDraw();
   }
@@ -739,7 +739,7 @@
   function onWindowFocus() { state.winFocused = true; scheduleRender(); }
 
   function bindScrollHosts() {
-    var ids = ['main', 'content', 'root', 'app'];
+    var ids = ['zaiMain', 'zaiContent', 'main', 'content', 'root', 'app'];
     for (var i = 0; i < ids.length; i++) {
       var el = document.getElementById(ids[i]);
       if (el && state.scrollHosts.indexOf(el) < 0) {
@@ -846,14 +846,14 @@
         !!(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
     } catch (e) {}
 
-    var canvas = document.getElementById('liquidGlassCanvas');
+    var canvas = document.getElementById('zaiLiquidGlassCanvas');
     if (!canvas) {
       canvas = document.createElement('canvas');
-      canvas.id = 'liquidGlassCanvas';
+      canvas.id = 'zaiLiquidGlassCanvas';
       canvas.setAttribute('aria-hidden', 'true');
       document.body.insertBefore(canvas, document.body.firstChild);
     }
-    canvas.className = 'liquid-glass-canvas';
+    canvas.className = 'zai-liquid-glass-canvas';
     canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;display:block;';
     state.canvas = canvas;
     state.winFocused = true;
@@ -966,5 +966,6 @@
     destroy: destroy
   };
 
-  global.SuperBoxGlass = api;
+  global.ZaiLiquidGlass = api;
+  global.LiquidGlass = api;
 })(typeof window !== 'undefined' ? window : this);
